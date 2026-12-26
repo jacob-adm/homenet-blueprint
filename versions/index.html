@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Homenet Blueprint: Versions</title>
+  <meta name="description" content="Dated history of the Homenet blueprint site: what changed in each version.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <script>
+    /* Before the first paint: the saved theme, else the system's */
+    (function () {
+      var theme = null;
+      try { theme = localStorage.getItem('homenet-site-theme'); } catch (e) {}
+      if (theme !== 'light' && theme !== 'dark') theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" type="image/svg+xml" href="../assets/homenet-logo.svg">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-row">
+      <div class="brand">
+        <a href="../"><img class="brand-icon" src="../assets/homenet-logo.svg" alt="Homenet blueprint home"></a>
+        <div>
+          <div class="brand-title">
+            <a href="../">Homenet Blueprint</a>
+            <a class="brand-tag site-version" href="../versions/" title="Version history of this site">Site v1.2.5</a>
+          </div>
+          <div class="brand-sub">What changed on this site, newest first</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="theme-toggle" class="btn" type="button" aria-label="Switch between light and dark theme">Theme</button>
+      </div>
+    </div>
+    <nav class="hud-menu" aria-label="Main menu">
+      <a href="../">Blueprint</a>
+      <a href="../orbit-finops/">Orbit FinOps</a>
+      <a href="./" aria-current="page">Versions</a>
+    </nav>
+  </header>
+  <main class="container" style="padding-top: 3rem;">
+      <h1 style="margin-bottom: 0.5rem;">Versions</h1>
+      <p style="margin-bottom: 2rem;">The first number changes when the site is reorganised, the second when it describes something new, the third for corrections.</p>
+      <article class="card version-card" id="v1.2.5">
+        <div class="card-header">
+          <h2 class="card-title">Site v1.2.5</h2>
+          <span class="neu-lcd">2026-12-25</span>
+        </div>
+        <ul>
+          <li>The banner page has its own tab icon, so it no longer depends on the one its host supplies.</li>
+        </ul>
+        <p class="card-note">Describes homenet 0.1.0</p>
+      </article>
+      <article class="card version-card" id="v1.2.4">
+        <div class="card-header">
+          <h2 class="card-title">Site v1.2.4</h2>
+          <span class="neu-lcd">2026-12-25</span>
+        </div>
+        <ul>
+          <li>The default guard rules also protect Codex&#x27;s record of trust, and refuse auto-merge, a write to the default branch and making a repository public through a connected tool.</li>
+        </ul>
+        <p class="card-note">Describes homenet 0.1.0</p>
+      </article>
+      <article class="card version-card" id="v1.2.3">
+        <div class="card-header">
+          <h2 class="card-title">Site v1.2.3</h2>
+          <span class="neu-lcd">2026-12-25</span>
+        </div>
+        <ul>
+          <li>A table shows what was tested to work in Claude Code, Codex and Antigravity, and what was not tested.</li>
+          <li>Corrected: how each agent finds the instructions, where the signing key is, what the guard and the refusal record can and cannot do, and which paths homenet checks.</li>
+        </ul>
+        <p class="card-note">Describes homenet 0.1.0</p>
+      </article>
+      <article class="card version-card" id="v1.2.2">
+        <div class="card-header">
+          <h2 class="card-title">Site v1.2.2</h2>
+          <span class="neu-lcd">2026-12-25</span>
+        </div>
+        <ul>
+          <li>The tool guard holds in Antigravity too: commands, file writes, connected tools and the freeze. Every failure of the hook is answered with a refusal.</li>
+        </ul>
+        <p class="card-note">Describes homenet 0.1.0</p>
+      </article>
+      <article class="card version-card" id="v1.2.1">
+        <div class="card-header">
+          <h2 class="card-title">Site v1.2.1</h2>
+          <span class="neu-lcd">2026-12-25</span>
+        </div>
+        <ul>
+          <li>The tool guard in Codex is installed once for the machine and reviewed once, and homenet asks Codex whether it is in force.</li>
+          <li>The code map shows effects.py, which tries each part of homenet for the working score.</li>
+        </ul>
+        <p class="card-note">Describes homenet 0.1.0</p>
+      </article>
+      <article class="card version-card" id="v1.2.0">
+        <div class="card-header">
+          <h2 class="card-title">Site v1.2.0</h2>
+          <span class="neu-lcd">2026-12-25</span>
+        </div>
+        <ul>
+          <li>Tool guard: calls to connected (MCP) tools are checked too, on the page and in the enforced controls diagram.</li>
+        </ul>
+        <p class="card-note">Describes homenet 0.1.0</p>
+      </article>
+      <article class="card version-card" id="v1.1.1">
+        <div class="card-header">
+          <h2 class="card-title">Site v1.1.1</h2>
+          <span class="neu-lcd">2026-12-25</span>
+        </div>
+        <ul>
+          <li>HUD walkthrough recorded again: it opens on Needs you, and every headline figure is measured.</li>
+        </ul>
+        <p class="card-note">Describes homenet 0.1.0</p>
+      </article>
+      <article class="card version-card" id="v1.1.0">
+        <div class="card-header">
+          <h2 class="card-title">Site v1.1.0</h2>
+          <span class="neu-lcd">2026-12-24</span>
+        </div>
+        <ul>
+          <li>Command HUD: a new first tab, Needs you, lists what waits for the SysOp.</li>
+        </ul>
+        <p class="card-note">Describes homenet 0.1.0</p>
+      </article>
+      <article class="card version-card" id="v1.0.0">
+        <div class="card-header">
+          <h2 class="card-title">Site v1.0.0</h2>
+          <span class="neu-lcd">2026-12-24</span>
+        </div>
+        <ul>
+          <li>First numbered version. Every page shows it and links to this history.</li>
+          <li>New look, shared with the Command HUD and Orbit FinOps, in dark and light themes. The menu also works on phones.</li>
+          <li>Command HUD: the Workspaces, Health and Reports tabs, the Repositories and Jobs reports, and a new recorded walkthrough.</li>
+          <li>Controls: a worktree per ticket, each repository&#x27;s own instructions, skills across the fleet, and the usage report.</li>
+          <li>Diagrams: every HUD route, every module, 21 audit checks, and the order of the checks on a push.</li>
+        </ul>
+        <p class="card-note">Describes homenet 0.1.0</p>
+      </article>
+  </main>
+  <script src="../js/app.js"></script>
+</body>
+</html>

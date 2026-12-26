@@ -1,0 +1,261 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 1006" width="1180" height="1006" role="img" aria-labelledby="t d">
+  <title id="t">Homenet Complete Architecture &amp; Module Map</title>
+  <desc id="d">cli.py routes 39 CLI commands across the engine subsystems (harness, clean, audit, lock, receipt, leakscan, fleet, dashboard, evolver), the enforced controls (tool guard and its shell reader, fleet guard, refusal ledger, fleet mode, rulings, provisionals, digest, proof, evidence, delivery audit), skills, reports, ticket worktrees and the pinned runtime, and the forge and tracker integrations, which import and build upon the foundation modules (config, gitpaths, overlay, registry, presets, templates) and zero-dependency automation scripts (jira.py, slack.py).</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #0f172a; }
+      .h { font-size: 13px; font-weight: 700; fill: #0f172a; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .s { font-size: 11px; fill: #475569; } .why { font-size: 11px; font-style: italic; fill: #0f766e; }
+      .m { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11px; }
+      .lane { font-size: 12px; font-weight: 700; fill: #1e3a8a; letter-spacing: 0.05em; }
+      .cmd { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10px; font-weight: 600; fill: #2563eb; }
+    </style>
+  </defs>
+  <rect width="1180" height="1006" fill="#ffffff"/>
+
+  <!-- Entry Point Lane -->
+  <text x="24" y="24" class="lane">1. COMMAND LINE ENTRY POINT &amp; ARGPARSE ROUTER</text>
+  <rect x="290" y="32" width="600" height="54" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+  <text x="590" y="54" class="h" text-anchor="middle">homenet/cli.py · python3 -m homenet</text>
+  <text x="590" y="72" class="s" text-anchor="middle">Standard library argparse router for 39 subcommands · Zero external dependencies</text>
+
+  <!-- Bus Line from CLI -->
+  <line x1="590" y1="86" x2="590" y2="108" stroke="#475569" stroke-width="1.5"/>
+  <line x1="130" y1="108" x2="1050" y2="108" stroke="#475569" stroke-width="1.5"/>
+
+  <!-- Core Engines Lane -->
+  <text x="24" y="102" class="lane">2. CORE HARNESS &amp; GOVERNANCE ENGINES (homenet/)</text>
+
+  <!-- Row 1: harness, clean, audit, lock, receipt (5 cards across) -->
+  <g>
+    <!-- harness.py -->
+    <rect x="24" y="132" width="216" height="88" rx="8" fill="#eef4ff" stroke="#3b6fd8"/>
+    <text x="132" y="152" class="h" text-anchor="middle">harness.py</text>
+    <text x="132" y="170" class="cmd" text-anchor="middle">inject · sync · diff · profile</text>
+    <text x="132" y="184" class="cmd" text-anchor="middle">migrate · wizard</text>
+    <text x="132" y="204" class="s" text-anchor="middle">Multi-tool overlay injection</text>
+
+    <!-- clean.py -->
+    <rect x="258" y="132" width="216" height="88" rx="8" fill="#eef4ff" stroke="#3b6fd8"/>
+    <text x="366" y="152" class="h" text-anchor="middle">clean.py</text>
+    <text x="366" y="172" class="cmd" text-anchor="middle">clean</text>
+    <text x="366" y="192" class="s" text-anchor="middle">Unbinds pointers &amp; symlinks</text>
+    <text x="366" y="206" class="s" text-anchor="middle">Prunes .git/info/exclude</text>
+
+    <!-- audit.py -->
+    <rect x="492" y="132" width="216" height="88" rx="8" fill="#eef4ff" stroke="#3b6fd8"/>
+    <text x="600" y="152" class="h" text-anchor="middle">audit.py · effects.py</text>
+    <text x="600" y="172" class="cmd" text-anchor="middle">audit [--delivery | --usage]</text>
+    <text x="600" y="192" class="s" text-anchor="middle">21-point dual-score audit</text>
+    <text x="600" y="206" class="s" text-anchor="middle">Working score: each part tried</text>
+
+    <!-- lock.py -->
+    <rect x="726" y="132" width="216" height="88" rx="8" fill="#eef4ff" stroke="#3b6fd8"/>
+    <text x="834" y="152" class="h" text-anchor="middle">lock.py</text>
+    <text x="834" y="170" class="cmd" text-anchor="middle">lock · verify</text>
+    <text x="834" y="190" class="s" text-anchor="middle">PromptOps manifest digest</text>
+    <text x="834" y="206" class="s" text-anchor="middle">SSH or HMAC signature check</text>
+
+    <!-- receipt.py -->
+    <rect x="960" y="132" width="196" height="88" rx="8" fill="#eef4ff" stroke="#3b6fd8"/>
+    <text x="1058" y="152" class="h" text-anchor="middle">receipt.py</text>
+    <text x="1058" y="172" class="cmd" text-anchor="middle">test</text>
+    <text x="1058" y="192" class="s" text-anchor="middle">test-receipt.json minter</text>
+    <text x="1058" y="206" class="s" text-anchor="middle">Commit SHA &amp; 24h TTL decay</text>
+  </g>
+
+  <!-- Connectors from Bus to Row 1 -->
+  <g stroke="#475569" stroke-width="1.5">
+    <line x1="132" y1="108" x2="132" y2="132"/>
+    <line x1="366" y1="108" x2="366" y2="132"/>
+    <line x1="600" y1="108" x2="600" y2="132"/>
+    <line x1="834" y1="108" x2="834" y2="132"/>
+    <line x1="1058" y1="108" x2="1058" y2="132"/>
+  </g>
+
+  <!-- Row 2: leakscan, fleet, dashboard, evolver (4 cards across) -->
+  <g>
+    <!-- leakscan.py -->
+    <rect x="24" y="234" width="270" height="92" rx="8" fill="#eef4ff" stroke="#3b6fd8"/>
+    <text x="159" y="254" class="h" text-anchor="middle">leakscan.py</text>
+    <text x="159" y="272" class="cmd" text-anchor="middle">leakscan · install-hooks</text>
+    <text x="159" y="286" class="cmd" text-anchor="middle">precommit · prepush</text>
+    <text x="159" y="304" class="s" text-anchor="middle">Git index object scan (mode 120000)</text>
+    <text x="159" y="318" class="s" text-anchor="middle">PathTrust containment &amp; dual hooks</text>
+
+    <!-- fleet.py -->
+    <rect x="314" y="234" width="270" height="92" rx="8" fill="#eef4ff" stroke="#3b6fd8"/>
+    <text x="449" y="254" class="h" text-anchor="middle">fleet.py · guardfleet.py</text>
+    <text x="449" y="272" class="cmd" text-anchor="middle">fleet [list | add | rm]</text>
+    <text x="449" y="286" class="cmd" text-anchor="middle">fleet [audit | verify | guard | skills]</text>
+    <text x="449" y="304" class="s" text-anchor="middle">Multi-repo catalog (~/.homenet/fleet.json)</text>
+    <text x="449" y="318" class="s" text-anchor="middle">Batch health, drift &amp; tool guard state</text>
+
+    <!-- dashboard.py -->
+    <rect x="604" y="234" width="270" height="92" rx="8" fill="#eef4ff" stroke="#3b6fd8"/>
+    <text x="739" y="254" class="h" text-anchor="middle">dashboard.py</text>
+    <text x="739" y="272" class="cmd" text-anchor="middle">dashboard (aliases: ui, hud)</text>
+    <text x="739" y="296" class="s" text-anchor="middle">Local live HUD daemon (127.0.0.1)</text>
+    <text x="739" y="312" class="s" text-anchor="middle">ApiAuth &amp; LaunchToken security</text>
+
+    <!-- evolver/ package -->
+    <rect x="894" y="234" width="262" height="92" rx="8" fill="#eef4ff" stroke="#3b6fd8" stroke-width="1.5"/>
+    <text x="1025" y="254" class="h" text-anchor="middle">evolver/ · eval/ · card.py</text>
+    <text x="1025" y="272" class="cmd" text-anchor="middle">evolve · slice · step-check · card</text>
+    <text x="1025" y="296" class="s" text-anchor="middle">--file-tickets · --work · --submit · --learn</text>
+    <text x="1025" y="312" class="s" text-anchor="middle">telemetry · sensor · checker · worktrees</text>
+  </g>
+
+  <!-- Connectors to Row 2 -->
+  <g stroke="#475569" stroke-width="1.5">
+    <line x1="159" y1="220" x2="159" y2="234"/>
+    <line x1="449" y1="220" x2="449" y2="234"/>
+    <line x1="739" y1="220" x2="739" y2="234"/>
+    <line x1="1025" y1="220" x2="1025" y2="234"/>
+  </g>
+
+  <!-- Row 3: enforced controls -->
+  <g stroke="#475569" stroke-width="1.5">
+    <line x1="159" y1="326" x2="159" y2="340"/>
+    <line x1="449" y1="326" x2="449" y2="340"/>
+    <line x1="739" y1="326" x2="739" y2="340"/>
+    <line x1="1025" y1="326" x2="1025" y2="340"/>
+  </g>
+  <g>
+    <rect x="24" y="340" width="270" height="92" rx="8" fill="#eef4ff" stroke="#3b6fd8"/>
+    <text x="159" y="360" class="h" text-anchor="middle">toolguard.py · sessionguard.py</text>
+    <text x="159" y="378" class="cmd" text-anchor="middle">session-guard [start|end|check|prompt]</text>
+    <text x="159" y="396" class="s" text-anchor="middle">Refuses agent tool calls the signed rules,</text>
+    <text x="159" y="410" class="s" text-anchor="middle">fleet mode or lane forbid; names the door</text>
+    <text x="159" y="424" class="s" text-anchor="middle">shellread.py splits the command line</text>
+    <rect x="314" y="340" width="270" height="92" rx="8" fill="#eef4ff" stroke="#3b6fd8"/>
+    <text x="449" y="360" class="h" text-anchor="middle">ledger.py · fleetmode.py</text>
+    <text x="449" y="378" class="cmd" text-anchor="middle">refusals · status · fleet drain | freeze</text>
+    <text x="449" y="402" class="s" text-anchor="middle">Hash-chained refusal ledger</text>
+    <text x="449" y="418" class="s" text-anchor="middle">Fleet mode: run, drain, freeze</text>
+    <rect x="604" y="340" width="270" height="92" rx="8" fill="#eef4ff" stroke="#3b6fd8"/>
+    <text x="739" y="360" class="h" text-anchor="middle">rulings.py · digest.py</text>
+    <text x="739" y="378" class="cmd" text-anchor="middle">ruling · provisionals · digest</text>
+    <text x="739" y="402" class="s" text-anchor="middle">Decisions kept as tracker tickets</text>
+    <text x="739" y="418" class="s" text-anchor="middle">Temporary choices · the SysOp digest</text>
+    <rect x="894" y="340" width="262" height="92" rx="8" fill="#eef4ff" stroke="#3b6fd8"/>
+    <text x="1025" y="360" class="h" text-anchor="middle">proof.py · delivery.py</text>
+    <text x="1025" y="378" class="cmd" text-anchor="middle">proof · pr open · audit --delivery</text>
+    <text x="1025" y="402" class="s" text-anchor="middle">Proof and tests per acceptance criterion</text>
+    <text x="1025" y="418" class="s" text-anchor="middle">Rule compliance per period</text>
+  </g>
+
+  <!-- Row 4: skills, reports, tickets, runtime -->
+  <g>
+    <line x1="159" y1="432" x2="159" y2="446" stroke="#475569" stroke-width="1.5"/>
+    <rect x="24" y="446" width="270" height="92" rx="8" fill="#eef4ff" stroke="#3b6fd8"/>
+    <text x="159" y="466" class="h" text-anchor="middle">skills.py · fleetskills.py</text>
+    <text x="159" y="484" class="cmd" text-anchor="middle">fleet skills · list-skills</text>
+    <text x="159" y="508" class="s" text-anchor="middle">Which repositories lack the current skills</text>
+    <text x="159" y="524" class="s" text-anchor="middle">Open Agent Skills format; links per agent</text>
+    <line x1="449" y1="432" x2="449" y2="446" stroke="#475569" stroke-width="1.5"/>
+    <rect x="314" y="446" width="270" height="92" rx="8" fill="#eef4ff" stroke="#3b6fd8"/>
+    <text x="449" y="466" class="h" style="font-size:11px" text-anchor="middle">repos.py · jobs.py · needs.py · usage.py</text>
+    <text x="449" y="484" class="cmd" text-anchor="middle">dashboard reports · audit --usage</text>
+    <text x="449" y="508" class="s" text-anchor="middle">Repositories, traffic, jobs, what waits for you</text>
+    <text x="449" y="524" class="s" text-anchor="middle">What each part did in a period</text>
+    <line x1="739" y1="432" x2="739" y2="446" stroke="#475569" stroke-width="1.5"/>
+    <rect x="604" y="446" width="270" height="92" rx="8" fill="#eef4ff" stroke="#3b6fd8"/>
+    <text x="739" y="466" class="h" text-anchor="middle">worktrees.py · prreview.py</text>
+    <text x="739" y="484" class="cmd" text-anchor="middle">ticket create --start · pr review</text>
+    <text x="739" y="508" class="s" text-anchor="middle">A worktree per ticket, removed after merge</text>
+    <text x="739" y="524" class="s" text-anchor="middle">Second agent review shown in the PR</text>
+    <line x1="1025" y1="432" x2="1025" y2="446" stroke="#475569" stroke-width="1.5"/>
+    <rect x="894" y="446" width="262" height="92" rx="8" fill="#eef4ff" stroke="#3b6fd8"/>
+    <text x="1025" y="466" class="h" text-anchor="middle">runtime.py · repobrief.py</text>
+    <text x="1025" y="484" class="cmd" text-anchor="middle">runtime [status | update | relink]</text>
+    <text x="1025" y="508" class="s" text-anchor="middle">Pinned copy that hooks run</text>
+    <text x="1025" y="524" class="s" text-anchor="middle">Hands over a repository's own AGENTS.md</text>
+  </g>
+  <rect x="24" y="552" width="1132" height="60" rx="8" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="40" y="572" class="h">Helpers</text>
+  <text x="120" y="572" class="m">agentenv.py · antigravity.py · ci_e2e.py · codexhooks.py · evidence.py · features.py · hmac_authority.py · hmacsig.py · hookread.py · junit.py</text>
+  <text x="120" y="594" class="m">knowledge.py · machinestate.py · migrate.py · provisionals.py · pushread.py · pushtests.py · shellread.py · sshsig.py · testenv.py · ticketrefs.py</text>
+
+  <g transform="translate(0,286)">
+  <!-- Dashed Bus to Foundation -->
+  <g stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3">
+    <line x1="159" y1="326" x2="159" y2="352"/>
+    <line x1="449" y1="326" x2="449" y2="352"/>
+    <line x1="739" y1="326" x2="739" y2="352"/>
+    <line x1="1025" y1="326" x2="1025" y2="352"/>
+    <line x1="132" y1="352" x2="1058" y2="352"/>
+    <line x1="132" y1="352" x2="132" y2="376"/>
+    <line x1="366" y1="352" x2="366" y2="376"/>
+    <line x1="600" y1="352" x2="600" y2="376"/>
+    <line x1="834" y1="352" x2="834" y2="376"/>
+    <line x1="1058" y1="352" x2="1058" y2="376"/>
+  </g>
+  <text x="1150" y="348" class="s" text-anchor="end">imports</text>
+
+  <!-- Foundation Lane -->
+  <text x="24" y="368" class="lane">3. FOUNDATION MODULES &amp; CANONICAL REGISTRY</text>
+  <g>
+    <!-- config.py -->
+    <rect x="24" y="376" width="216" height="84" rx="8" fill="#effaf3" stroke="#2f9e5b"/>
+    <text x="132" y="398" class="h" text-anchor="middle">config.py</text>
+    <text x="132" y="418" class="s" text-anchor="middle">~/.homenet/config.json</text>
+    <text x="132" y="434" class="s" text-anchor="middle">Identity &amp; global defaults</text>
+    <text x="132" y="448" class="s" text-anchor="middle">Strict schema validation</text>
+
+    <!-- gitpaths.py -->
+    <rect x="258" y="376" width="216" height="84" rx="8" fill="#effaf3" stroke="#2f9e5b"/>
+    <text x="366" y="398" class="h" text-anchor="middle">gitpaths.py</text>
+    <text x="366" y="418" class="s" text-anchor="middle">toplevel() resolver</text>
+    <text x="366" y="434" class="s" text-anchor="middle">Worktree &amp; exclude paths</text>
+    <text x="366" y="448" class="s" text-anchor="middle">NotAGitRepository handling</text>
+
+    <!-- overlay.py -->
+    <rect x="492" y="376" width="216" height="84" rx="8" fill="#effaf3" stroke="#2f9e5b"/>
+    <text x="600" y="398" class="h" text-anchor="middle">overlay.py</text>
+    <text x="600" y="418" class="s" text-anchor="middle">repo_id() hash calculation</text>
+    <text x="600" y="434" class="s" text-anchor="middle">overlay_dir() manager</text>
+    <text x="600" y="448" class="s" text-anchor="middle">is_overlay() detector</text>
+
+    <!-- registry.py & presets.py -->
+    <rect x="726" y="376" width="216" height="84" rx="8" fill="#effaf3" stroke="#2f9e5b"/>
+    <text x="834" y="398" class="h" text-anchor="middle">registry &amp; presets</text>
+    <text x="834" y="418" class="cmd" text-anchor="middle">list-rules · list-skills</text>
+    <text x="834" y="432" class="cmd" text-anchor="middle">list-presets</text>
+    <text x="834" y="448" class="s" text-anchor="middle">Canonical rule &amp; preset catalog</text>
+
+    <!-- templates/ -->
+    <rect x="960" y="376" width="196" height="84" rx="8" fill="#effaf3" stroke="#2f9e5b"/>
+    <text x="1058" y="398" class="h" text-anchor="middle">templates/</text>
+    <text x="1058" y="418" class="s" text-anchor="middle">Canonical doctrine rules (*.md)</text>
+    <text x="1058" y="434" class="s" text-anchor="middle">Skills, hooks &amp; scripts</text>
+    <text x="1058" y="448" class="s" text-anchor="middle">Packaged with wheel distribution</text>
+  </g>
+
+  <!-- 4. Automation & ChatOps Scripts -->
+  <text x="24" y="488" class="lane">4. AUTONOMOUS CHATOPS &amp; LIFECYCLE SCRIPTS (RENDERED TEMPLATES)</text>
+  <rect x="24" y="498" width="1132" height="194" rx="10" fill="#f8fafc" stroke="#64748b"/>
+  <text x="44" y="522" class="h">Zero-Dependency Developer Automation (Rendered into every target harness scripts/)</text>
+
+  <rect x="44" y="534" width="540" height="142" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="60" y="556" class="m" font-weight="700">scripts/jira.py → homenet ticket</text>
+  <rect x="60" y="568" width="508" height="26" rx="4" fill="#f1f5f9"/>
+  <text x="70" y="585" class="cmd">doctor · list · view · create · transition · comment</text>
+  <text x="60" y="612" class="s">• Thin shim: tracker = Jira, Redmine or Azure DevOps (tracker.py)</text>
+  <text x="60" y="630" class="s">• Enforces Researched Role User Story &amp; Strict Gherkin (Arrange-Act-Assert)</text>
+  <text x="60" y="648" class="s">• PRs via homenet pr on Gitea, GitHub, Bitbucket (forge.py, approvals.py)</text>
+  <text x="60" y="666" class="why">Grounds autonomous work before any code modification begins.</text>
+
+  <rect x="604" y="534" width="532" height="142" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="620" y="556" class="m" font-weight="700">scripts/slack.py</text>
+  <rect x="620" y="568" width="500" height="26" rx="4" fill="#f1f5f9"/>
+  <text x="630" y="585" class="cmd">doctor · test · notify · receipt</text>
+  <text x="620" y="612" class="s">• Slack Webhook dispatcher using Block Kit structured layout</text>
+  <text x="620" y="630" class="s">• Dispatches cryptographic task completion evidence receipts</text>
+  <text x="620" y="648" class="s">• Webhook health check (doctor) before anything is broadcast</text>
+  <text x="620" y="666" class="why">Keeps human engineers in the loop with zero external Python libraries.</text>
+  </g>
+</svg>

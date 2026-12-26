@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 836" width="1180" height="836" role="img" aria-labelledby="t d">
+  <title id="t">Enforced controls: the tool guard, the refusal ledger, fleet mode and the merge approval</title>
+  <desc id="d">Claude Code and the Codex CLI run homenet session-guard check before each agent shell command or file edit, and Claude Code also before each file read. Antigravity runs the same check before every tool call. The check refuses the call when the lock that pins the guard rules does not verify, when the fleet is frozen or draining, when a write falls outside the lane, when a rule in guard-rules.json matches, or when the rules do not finish within 10 seconds. homenet fleet guard reports every enrolled repository where the guard is not in force. Every refusal names its door and is appended to a hash-chained ledger that homenet refusals reports. A pull request is merged with homenet pr merge only after the SysOp replies approve, only at the commit shown before that reply, and the forge's protection rules still decide. Signing the lock, installing the rules across the fleet, resuming the fleet, answering a ruling and sealing the ledger are refused inside an agent session.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #0f172a; }
+      .h { font-size: 13px; font-weight: 700; fill: #0f172a; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .s { font-size: 11px; fill: #475569; } .why { font-size: 11px; font-style: italic; fill: #0f766e; }
+      .m { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10.5px; fill: #0f172a; }
+      .lane { font-size: 12px; font-weight: 700; fill: #1e3a8a; letter-spacing: 0.05em; }
+      .cmd { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10px; font-weight: 600; fill: #2563eb; }
+      .bad { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10px; font-weight: 700; fill: #b91c1c; }
+    </style>
+  </defs>
+  <rect width="1180" height="836" fill="#ffffff"/>
+
+  <!-- Lane 1: the tool guard -->
+  <text x="24" y="26" class="lane">1. TOOL GUARD (homenet session-guard check · toolguard.py)</text>
+
+  <rect x="24" y="36" width="200" height="118" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+  <text x="38" y="58" class="h">Agent tool call</text>
+  <text x="38" y="76" class="s">Claude Code: Bash, Read, Edit,</text>
+  <text x="38" y="90" class="s">Write, MultiEdit, NotebookEdit</text>
+  <text x="38" y="107" class="s">Codex CLI: Bash, apply_patch</text>
+  <text x="38" y="124" class="s">Antigravity: every tool; all: MCP</text>
+  <text x="38" y="142" class="cmd">homenet session-guard check</text>
+  <line x1="224" y1="95" x2="246" y2="95" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="484" y="36" width="212" height="118" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="496" y="58" class="h">b. Fleet mode</text>
+  <text x="496" y="78" class="m">~/.homenet/fleet-mode</text>
+  <text x="496" y="96" class="s">freeze: all but file reads</text>
+  <text x="496" y="112" class="s">drain: no new work or merge</text>
+  <text x="496" y="128" class="s">unreadable file counts as freeze</text>
+  <text x="496" y="146" class="bad">refused · exit 2</text>
+  <line x1="460" y1="95" x2="482" y2="95" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="248" y="36" width="212" height="118" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="260" y="58" class="h">a. Rules are signed</text>
+  <text x="260" y="78" class="s">homenet.lock pins the rules file.</text>
+  <text x="260" y="96" class="s">Lock does not verify, or rules</text>
+  <text x="260" y="112" class="s">unreadable: fail closed.</text>
+  <text x="260" y="128" class="s">Reads still run.</text>
+  <text x="260" y="146" class="bad">refused · exit 2</text>
+  <line x1="696" y1="95" x2="718" y2="95" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="956" y="36" width="200" height="118" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="968" y="58" class="h">d. Guard rules</text>
+  <text x="968" y="78" class="m">.agents/guard-rules.json</text>
+  <text x="968" y="94" class="s">Command, path, or connected</text>
+  <text x="968" y="108" class="s">tool and its input, by rule.</text>
+  <text x="968" y="126" class="bad">match, or over 10 s: refused</text>
+  <text x="968" y="146" class="cmd">no refusal: the call runs</text>
+  <line x1="932" y1="95" x2="954" y2="95" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="720" y="36" width="212" height="118" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="732" y="58" class="h">c. Lane</text>
+  <text x="732" y="78" class="m">HOMENET_LANE_PATHS</text>
+  <text x="732" y="96" class="s">When set, a write outside</text>
+  <text x="732" y="112" class="s">these globs is refused.</text>
+  <text x="732" y="146" class="bad">refused · exit 2</text>
+
+  <!-- default rules -->
+  <rect x="24" y="170" width="1132" height="128" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="38" y="192" class="h">Default rules written by inject</text>
+  <text x="38" y="212" class="m">merge · force-push · tag-push · publish · site-deploy · visibility</text>
+  <text x="520" y="212" class="s">The default branch, published history, tags, releases, site deploys and visibility stay with the SysOp.</text>
+  <text x="38" y="230" class="m">workstation-delete · disk-tools · history-rewrite · download-to-shell</text>
+  <text x="520" y="230" class="s">No delete of a system or home directory, no disk tool on a device, no unread download in a shell.</text>
+  <text x="38" y="248" class="m">guard-files · hook-files-shell · codex-trust · broad-add · skip-hooks</text>
+  <text x="520" y="248" class="s">No edit of the rules, lock, config, fleet mode, hook files or Codex trust. No git add of a folder. No skipped hooks.</text>
+  <text x="38" y="266" class="m">connected-merge · connected-publish</text>
+  <text x="520" y="266" class="s">No merge, auto-merge, write to the default branch, release, deploy or public repository through a connected (MCP) tool.</text>
+  <text x="38" y="287" class="cmd">homenet fleet guard</text>
+  <text x="165" y="287" class="s">reports every enrolled repository where the rules or the hook are missing or out of date. Each refusal names its door: what to do instead.</text>
+
+  <g transform="translate(0,54)">
+  <!-- Lane 2: ledger -->
+  <text x="24" y="276" class="lane">2. REFUSAL LEDGER (ledger.py · homenet refusals)</text>
+
+  <rect x="24" y="286" width="360" height="126" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
+  <text x="38" y="308" class="h">Every refusal is recorded</text>
+  <text x="38" y="328" class="m">~/.homenet/guard/ledger.jsonl</text>
+  <text x="38" y="346" class="s">The refusal, and up to three calls the same</text>
+  <text x="38" y="362" class="s">session makes after it.</text>
+  <text x="38" y="380" class="s">Each line carries the hash of the line before it.</text>
+  <text x="38" y="400" class="why">A broken link is found; a full rewrite only by the seal.</text>
+  <line x1="384" y1="349" x2="408" y2="349" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="410" y="286" width="360" height="126" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+  <text x="424" y="308" class="h">homenet refusals</text>
+  <text x="424" y="328" class="s">Outcome of each refusal:</text>
+  <text x="424" y="346" class="s">• door taken: the session went on, not refused again</text>
+  <text x="424" y="362" class="s">• retried: the same rule refused the session again</text>
+  <text x="424" y="378" class="s">• stopped: no guarded call after the refusal</text>
+  <text x="424" y="400" class="why">Chain problem: PROBLEM line, exit 1.</text>
+  <line x1="770" y1="349" x2="794" y2="349" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="796" y="286" width="360" height="126" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="1.5"/>
+  <text x="810" y="308" class="h">Where the SysOp reads it</text>
+  <text x="810" y="326" class="cmd">homenet status</text>
+  <text x="810" y="341" class="s">fleet mode, worktrees, ledger length, changed or not</text>
+  <text x="810" y="358" class="cmd">homenet digest [--send]</text>
+  <text x="810" y="373" class="s">open rulings, merges, refusals, proof receipt gaps</text>
+  <text x="810" y="390" class="cmd">homenet audit --delivery</text>
+  <text x="810" y="405" class="s">rule compliance per period</text>
+
+  <!-- Lane 3: merge approval -->
+  <text x="24" y="444" class="lane">3. MERGE APPROVAL (forge.py · homenet pr)</text>
+
+  <rect x="24" y="454" width="268" height="126" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+  <text x="38" y="476" class="h">Agent opens the PR</text>
+  <text x="38" y="496" class="cmd">homenet pr open</text>
+  <text x="38" y="514" class="s">Adds an evidence section: the tests</text>
+  <text x="38" y="530" class="s">that check each acceptance criterion.</text>
+  <text x="38" y="550" class="cmd">homenet proof KEY</text>
+  <text x="38" y="566" class="s">runs each criterion's proof, archives it</text>
+  <line x1="292" y1="517" x2="316" y2="517" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="318" y="454" width="268" height="126" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="1.5"/>
+  <text x="332" y="476" class="h">SysOp approves</text>
+  <text x="332" y="496" class="s">The reply approve or approved in the chat.</text>
+  <text x="332" y="514" class="s">It covers the commit last shown, no later</text>
+  <text x="332" y="530" class="s">push. With sysop_logins: a PR comment.</text>
+  <text x="332" y="550" class="why">Refused while homenet acts as that login:</text>
+  <text x="332" y="566" class="why">an agent could have written the approval.</text>
+  <line x1="586" y1="517" x2="610" y2="517" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="612" y="454" width="268" height="126" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="626" y="476" class="h">Agent merges</text>
+  <text x="626" y="496" class="cmd">homenet pr merge N</text>
+  <text x="626" y="514" class="s">A merge commit on Gitea, GitHub</text>
+  <text x="626" y="530" class="s">or Bitbucket.</text>
+  <text x="626" y="550" class="s">A direct merge or push to the default</text>
+  <text x="626" y="566" class="s">branch is refused by the guard rules.</text>
+  <line x1="880" y1="517" x2="904" y2="517" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="906" y="454" width="250" height="126" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
+  <text x="920" y="476" class="h">The forge decides</text>
+  <text x="920" y="496" class="s">Required check pending or failed,</text>
+  <text x="920" y="512" class="s">or conflicts: the server refuses.</text>
+  <text x="920" y="532" class="bad">exit 1 with the server's reason</text>
+  <text x="920" y="552" class="why">Protection rules are never</text>
+  <text x="920" y="568" class="why">bypassed.</text>
+
+  <!-- Lane 4: SysOp only -->
+  <text x="24" y="612" class="lane">4. REFUSED INSIDE AN AGENT SESSION (the SysOp's own terminal only)</text>
+  <rect x="24" y="622" width="1132" height="140" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="38" y="646" class="cmd">homenet lock . --ssh-key KEY</text>
+  <text x="300" y="646" class="s">Sign the lock, and with it the guard rules. A FIDO2 key such as a YubiKey needs a touch for every signature.</text>
+  <text x="38" y="668" class="cmd">homenet fleet resume</text>
+  <text x="300" y="668" class="s">Return the fleet from drain or freeze to normal running.</text>
+  <text x="38" y="690" class="cmd">homenet ruling answer KEY OPTION</text>
+  <text x="300" y="690" class="s">Record the SysOp's choice on an open ruling, or reverse one an agent took alone.</text>
+  <text x="38" y="712" class="cmd">homenet refusals --seal</text>
+  <text x="300" y="712" class="s">Sign the ledger's length and newest hash, so a rewritten chain no longer verifies.</text>
+  <text x="38" y="734" class="cmd">homenet fleet guard --ssh-key KEY</text>
+  <text x="300" y="734" class="s">Install the current default rules and the hooks in every overlay, and sign each lock.</text>
+  <text x="38" y="754" class="why">A changed rule fails the signed lock. The refusal record is proven only up to the last line the SysOp sealed.</text>
+  </g>
+</svg>

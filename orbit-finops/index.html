@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbit FinOps Blueprint</title>
+<meta name="description" content="How Orbit FinOps is built: local AI usage sources, the loopback API, the dashboard, and what each number means. Every claim cites a source file.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <script>
+    /* Before the first paint: the saved theme, else the system's */
+    (function () {
+      var theme = null;
+      try { theme = localStorage.getItem('homenet-site-theme'); } catch (e) {}
+      if (theme !== 'light' && theme !== 'dark') theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" type="image/svg+xml" href="../assets/homenet-logo.svg">
+<style>
+  :root {
+    --bg: var(--bg-primary); --panel: var(--bg-surface); --border: var(--border-subtle); --text: var(--text-main); --muted: var(--text-muted);
+    --accent: var(--cyan); --accent-soft: var(--bg-inset); --warn: var(--amber); --warn-soft: var(--bg-inset); --code: var(--bg-inset);
+    --mono: var(--font-mono);
+  }
+  main { max-width: 980px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 8px; }
+  h2 { font-size: 1.35rem; margin: 48px 0 12px; padding-top: 8px; border-top: 1px solid var(--border); }
+  h3 { font-size: 1.05rem; margin: 24px 0 8px; }
+  p, li { color: var(--text); }
+  main p, main ul, main ol, main pre { margin: 0 0 16px; }
+  main ul, main ol { padding-left: 24px; }
+  main li { margin-bottom: 4px; }
+  main .diagram { margin: 16px 0; }
+  .lede { color: var(--muted); font-size: 1.05rem; max-width: 760px; }
+  code, .mono { font-family: var(--mono); font-size: 0.88em; background: var(--code); padding: 1px 5px; border-radius: 4px; }
+  .src { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); white-space: nowrap; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 24px 0; }
+  .fact { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; box-shadow: var(--neu-flat); }
+  .fact b { display: block; font-family: var(--font-lcd); font-size: 1.6rem; color: var(--lcd-text); }
+  .fact span { font-size: 0.85rem; color: var(--muted); }
+  .note { background: var(--warn-soft); border: 1px solid var(--warn); border-radius: 8px; padding: 12px 14px; margin: 16px 0; }
+  .table-wrap { overflow-x: auto; margin: 12px 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+  th { background: var(--panel); font-weight: 600; }
+  video { width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--border); background: #000; }
+  figure { margin: 16px 0; }
+  figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 6px; }
+  .diagram { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 8px; overflow-x: auto; }
+  .diagram svg { display: block; min-width: 720px; width: 100%; height: auto; }
+  .diagram text { fill: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+  .diagram .t { font-size: 13px; font-weight: 700; }
+  .diagram .s { font-size: 11px; fill: var(--muted); }
+  .diagram .m { font-size: 10.5px; font-family: var(--mono); }
+  .diagram .box { fill: var(--bg); stroke: var(--border); stroke-width: 1.5; }
+  .diagram .hot { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.5; }
+  .diagram .edge { stroke: var(--muted); stroke-width: 1.4; fill: none; }
+  .diagram .arrowhead { fill: var(--muted); }
+  pre { background: var(--code); padding: 12px 14px; border-radius: 8px; overflow-x: auto; font-family: var(--mono); font-size: 0.85rem; line-height: 1.5; }
+  footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem; }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-row">
+      <div class="brand">
+        <a href="../"><img class="brand-icon" src="../assets/homenet-logo.svg" alt="Homenet blueprint home"></a>
+        <div>
+          <div class="brand-title">
+            <a href="../">Homenet Blueprint</a>
+            <a class="brand-tag site-version" href="../versions/" title="Version history of this site">Site v1.2.5</a>
+          </div>
+          <div class="brand-sub">How Orbit FinOps is built, traced to its code</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="theme-toggle" class="btn" type="button" aria-label="Switch between light and dark theme">Theme</button>
+      </div>
+    </div>
+    <nav class="hud-menu" aria-label="Main menu">
+      <a href="../">Blueprint</a>
+      <a href="./" aria-current="page">Orbit FinOps</a>
+      <a href="../versions/">Versions</a>
+    </nav>
+  </header>
+<main>
+  <h1>Orbit FinOps Blueprint</h1>
+  <p class="lede">Orbit FinOps is a local dashboard for AI coding usage. It reads the session records that Google Antigravity, GitHub Copilot, Claude Code and Ergonet write on your machine, prices them, and shows the result in the browser. This page describes how it is built. Each claim names the source file it comes from, so it can be checked.</p>
+
+  <div class="facts">
+    <div class="fact"><b>0.1.0</b><span>version · Apache-2.0</span></div>
+    <div class="fact"><b>4</b><span>runtime dependencies: express, react, react-dom, lucide-react</span></div>
+    <div class="fact"><b>4</b><span>usage sources read from local disk</span></div>
+    <div class="fact"><b>136</b><span>unit and component tests (Vitest), plus Playwright e2e specs</span></div>
+  </div>
+
+  <h2 id="demo">Recorded walkthrough</h2>
+  <figure>
+    <video controls preload="none" playsinline poster="../media/orbit-demo-poster.jpg">
+      <source src="../media/orbit-demo.mp4" type="video/mp4">
+      <a href="../media/orbit-demo.mp4">Download the MP4.</a>
+    </video>
+    <figcaption>Three minutes, recorded on real local session data; only the account e-mail is blurred. It opens in the homenet HUD, which manages this repository, then shows Orbit itself. The table in <a href="#caption">“What the video shows”</a> traces each part to the code.</figcaption>
+  </figure>
+
+  <h2 id="architecture">Architecture</h2>
+  <p>One Node process reads the local records, keeps a computed overview in memory, and serves it to the page over HTTP and Server-Sent Events. Nothing is sent off the machine: the server makes no outbound network calls.</p>
+  <div class="diagram" role="img" aria-label="Data flows from four local sources through the parsers into one cached overview, which the Express API serves to the browser page in full or mini mode.">
+    <svg viewBox="0 0 940 430" xmlns="http://www.w3.org/2000/svg">
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+      <text x="16" y="22" class="t">1. Local records</text>
+      <rect class="box" x="16" y="34" width="250" height="62" rx="8"/>
+      <text x="28" y="54" class="t">Google Antigravity</text>
+      <text x="28" y="72" class="m">~/.gemini/antigravity*/brain/</text>
+      <text x="28" y="88" class="s">transcript.jsonl · watched for changes</text>
+      <rect class="box" x="16" y="106" width="250" height="62" rx="8"/>
+      <text x="28" y="126" class="t">GitHub Copilot</text>
+      <text x="28" y="144" class="m">…/copilot-chat/session-store.db</text>
+      <text x="28" y="160" class="s">read with the sqlite3 command</text>
+      <rect class="box" x="16" y="178" width="250" height="62" rx="8"/>
+      <text x="28" y="198" class="t">Claude Code</text>
+      <text x="28" y="216" class="m">~/.claude/projects/**/*.jsonl</text>
+      <text x="28" y="232" class="s">usage as reported by the API</text>
+      <rect class="box" x="16" y="250" width="250" height="62" rx="8"/>
+      <text x="28" y="270" class="t">Ergonet</text>
+      <text x="28" y="288" class="m">~/.ergonet/model-usage.jsonl</text>
+      <text x="28" y="304" class="s">reported, or flagged as estimated</text>
+      <rect class="box" x="16" y="322" width="250" height="62" rx="8"/>
+      <text x="28" y="342" class="t">Config (optional)</text>
+      <text x="28" y="360" class="m">.orbitrc.json · fleet registry</text>
+      <text x="28" y="376" class="s">prices, plan, credits, budgets</text>
+
+      <text x="320" y="22" class="t">2. Server · 127.0.0.1:4201</text>
+      <rect class="hot" x="320" y="34" width="290" height="132" rx="8"/>
+      <text x="334" y="56" class="t">parseAllConversations()</text>
+      <text x="334" y="76" class="s">one parser per source → sessions and turns</text>
+      <text x="334" y="104" class="t">calculateFinOpsOverview()</text>
+      <text x="334" y="124" class="s">totals, per-tool, per-model, per-workspace,</text>
+      <text x="334" y="140" class="s">quota status, loop alerts, hygiene, SDLC</text>
+      <text x="334" y="156" class="m">src/server/parser-antigravity.ts</text>
+      <rect class="box" x="320" y="184" width="290" height="96" rx="8"/>
+      <text x="334" y="206" class="t">Refresh</text>
+      <text x="334" y="226" class="s">recomputed every 3 s, and 300 ms after an</text>
+      <text x="334" y="242" class="s">Antigravity transcript changes; the last good</text>
+      <text x="334" y="258" class="s">overview is kept if a parse fails</text>
+      <text x="334" y="274" class="m">src/server/index.ts</text>
+      <rect class="box" x="320" y="298" width="290" height="86" rx="8"/>
+      <text x="334" y="320" class="t">localPageOnly guard (/api)</text>
+      <text x="334" y="340" class="s">Host must be loopback; browser requests must</text>
+      <text x="334" y="356" class="s">be same-origin, else 403. No token.</text>
+      <text x="334" y="376" class="m">src/server/local-page-only.ts</text>
+
+      <text x="664" y="22" class="t">3. Browser page</text>
+      <rect class="box" x="664" y="34" width="260" height="112" rx="8"/>
+      <text x="678" y="56" class="t">API</text>
+      <text x="678" y="78" class="m">GET /api/overview</text>
+      <text x="678" y="96" class="m">GET /api/conversations</text>
+      <text x="678" y="114" class="m">GET /api/live  (SSE stream)</text>
+      <text x="678" y="136" class="s">read-only; nothing can be changed</text>
+      <rect class="hot" x="664" y="164" width="260" height="116" rx="8"/>
+      <text x="678" y="186" class="t">Full dashboard</text>
+      <text x="678" y="206" class="s">five tabs (keys 1–5), light/dark (T),</text>
+      <text x="678" y="222" class="s">tooltips (H), workspace and tool filters,</text>
+      <text x="678" y="238" class="s">Markdown report, JSON ledger, audio pings</text>
+      <text x="678" y="270" class="m">src/client/App.tsx</text>
+      <rect class="box" x="664" y="298" width="260" height="86" rx="8"/>
+      <text x="678" y="320" class="t">Mini HUD</text>
+      <text x="678" y="340" class="s">compact view: /?mode=mini or key M;</text>
+      <text x="678" y="356" class="s">can pop out into its own window</text>
+      <text x="678" y="376" class="m">src/client/components/MiniHUD.tsx</text>
+
+      <path class="edge" d="M266,65 L316,80" marker-end="url(#ah)"/>
+      <path class="edge" d="M266,137 L316,95" marker-end="url(#ah)"/>
+      <path class="edge" d="M266,209 L316,115" marker-end="url(#ah)"/>
+      <path class="edge" d="M266,281 L316,135" marker-end="url(#ah)"/>
+      <path class="edge" d="M266,353 L316,150" marker-end="url(#ah)"/>
+      <path class="edge" d="M465,166 L465,180" marker-end="url(#ah)"/>
+      <path class="edge" d="M610,90 L660,90" marker-end="url(#ah)"/>
+      <path class="edge" d="M794,146 L794,160" marker-end="url(#ah)"/>
+      <path class="edge" d="M794,280 L794,294" marker-end="url(#ah)"/>
+      <text x="16" y="416" class="s">Arrows show data flow. Every label is taken from the file named in its box.</text>
+    </svg>
+  </div>
+
+  <h2 id="sources">Where the numbers come from</h2>
+  <p>Token counts are only as good as what each tool records. Claude Code records the usage the API reported. Antigravity and Copilot record text, so Orbit estimates tokens from its length.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Source</th><th>What Orbit reads</th><th>How tokens are counted</th><th>Code</th></tr></thead>
+    <tbody>
+      <tr><td>Google Antigravity</td><td><code>transcript.jsonl</code> under <code>~/.gemini/antigravity/brain</code> and <code>~/.gemini/antigravity-ide/brain</code>; older CLI installs via <code>conversation_summaries.db</code></td><td>Estimated, and labelled so: characters ÷ 4 for your messages (at least 20) and for model replies (at least 30). Each model turn also adds a fixed 150 input tokens.</td><td class="src">parser-antigravity.ts</td></tr>
+      <tr><td>GitHub Copilot</td><td><code>session-store.db</code> from VS Code or Cursor on macOS, Linux and Windows, queried with the <code>sqlite3</code> command-line tool</td><td>Estimated, and labelled so: characters ÷ 4 each way, at least 20.</td><td class="src">harnesses/copilot.ts</td></tr>
+      <tr><td>Claude Code</td><td>Every <code>*.jsonl</code> under <code>~/.claude/projects</code>, including subagent logs; set <code>ORBIT_CLAUDE_PROJECTS_DIR</code> to change it</td><td>Reported: the <code>usage</code> block the API returned, including cache writes and reads. Duplicate messages are counted once. Entries Claude Code marks <code>error: "rate_limit"</code> (5-hour, weekly and spend limits) are counted as rate-limit errors with their time.</td><td class="src">harnesses/claude.ts</td></tr>
+      <tr><td>Ergonet</td><td><code>~/.ergonet/model-usage.jsonl</code> (or <code>$ERGONET_KEY_DIR</code>)</td><td>As written by Ergonet: reported by the provider, or marked as estimated.</td><td class="src">harnesses/ergonet.ts</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>Cost</b> is the tokens multiplied by list prices. Claude uses Anthropic's published rates, including cache and long-context rates (<span class="src">harnesses/claude.ts</span>). Other models use the table in <span class="src">config.ts</span>, which <code>.orbitrc.json</code> can override. The dashboard labels the figure <em>“API list rates · not an amount billed”</em>: it is what the same usage would cost at list price, not your bill.</p>
+  <p><b>Projects.</b> When a fleet registry is configured (<code>ORBIT_FLEET_FILE</code> or <code>fleetFile</code> in the config), sessions are attributed to projects by path (<span class="src">harnesses/fleet.ts</span>).</p>
+
+  <h2 id="api">API and the local-page guard</h2>
+  <p>The API listens on <code>127.0.0.1:4201</code> only (<span class="src">listen.ts</span>). It has three read-only routes and no way to change anything. It also has no token, so the browser is the boundary (<span class="src">local-page-only.ts</span>):</p>
+  <ul>
+    <li>The <code>Host</code> header must be <code>127.0.0.1</code>, <code>localhost</code> or <code>[::1]</code>. This blocks DNS-rebinding pages that point their own name at your machine.</li>
+    <li>When the browser sends <code>Sec-Fetch-Site</code>, it must be <code>same-origin</code> or <code>none</code>. Older browsers fall back to the <code>Origin</code> check, which must match the page's own host.</li>
+    <li>Requests with no browser headers, such as <code>curl</code> on the same machine, are allowed.</li>
+    <li>Anything else gets <code>403</code> with the reason.</li>
+  </ul>
+
+  <h2 id="dashboard">The dashboard</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Tab (key)</th><th>Panels</th></tr></thead>
+    <tbody>
+      <tr><td>Overview HUD (1)</td><td>Plan and credit gauges, quota reset countdown, spend and new-token totals, practice score; spend by tool, model and workspace; live activity feed of recent turns</td></tr>
+      <tr><td>Concurrency &amp; Heatmap (2)</td><td>Multi-agent concurrency and burst timeline; 7×24 spend heatmap</td></tr>
+      <tr><td>Loop Sentry (3)</td><td>Repeated-action and waste detection, with the spend breakdown alongside</td></tr>
+      <tr><td>SDLC &amp; Code Yield (4)</td><td>Spend by lifecycle phase; cost per thousand lines of code</td></tr>
+      <tr><td>Context &amp; Skills (5)</td><td>Instruction-file size and its token cost per turn; repeated prompts that could become a skill</td></tr>
+    </tbody>
+  </table></div>
+  <p>Other controls: <b>T</b> switches light and dark, <b>H</b> toggles tooltips, <b>M</b> switches to the mini HUD and <b>Esc</b> leaves it. <b>Rescan</b> reloads the overview. The Markdown report is copied to the clipboard, and the JSON ledger downloads as <code>orbit-finops-ledger-&lt;date&gt;.json</code> (<span class="src">utils/exportLedger.ts</span>). Audio pings for quota exhaustion, credit burn and restoration are generated in the browser with Web Audio and can be muted (<span class="src">utils/audioAlert.ts</span>).</p>
+
+  <h3>Plan, credits and quota</h3>
+  <p>The plan name and credit balance come from the config: by default <code>Google AI Pro (10 TB)</code> and 2,500 credits (<span class="src">config.ts</span>). Orbit does not read them from Google. A quota is shown as exhausted when the Antigravity records contain a <code>RESOURCE_EXHAUSTED</code> or rate-limit error. The countdown runs to the error's timestamp plus the wait the error states (for example “Resets in 1h39m”).</p>
+
+  <h3>Practice score</h3>
+  <p>The “AI coach” card is a rule-based score computed in the browser. It does not call a model. It adapts ideas from Microsoft's AI Engineering Coach (MIT; see <span class="src">THIRD_PARTY_NOTICES.md</span>). The formula, from <span class="src">AiCoachScorecard.tsx</span>:</p>
+  <pre>score = 0.35 × context efficiency   (share of the 25 most recent turns not flagged as bloated)
+      + 0.25 × tool health          (100 − 25 per loop alert, kept within 20–100)
+      + 0.25 × pacing               (share of active hours in the last 7 days with no rate-limit error)
+      + 0.15 × instruction tax      (100 at ≤1,500 tokens, 50 at 3,500, 0 at ≥8,000)</pre>
+  <p>Every part is measured from local session data (<span class="src">parser-antigravity.ts</span>: <code>computePacing</code>, <code>auditWorkspaceInstructionFiles</code>). <b>Pacing</b> counts clock hours with at least one turn or rate-limit error, from Antigravity and Claude Code, the two tools whose records include limit errors. Copilot hours are left out, not counted as clean. <b>Instruction tax</b> adds up the instruction files in each session's folder (<code>GEMINI.md</code>, <code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>.cursorrules</code>, <code>.windsurfrules</code>, <code>.github/copilot-instructions.md</code>), at characters ÷ 4, and averages them by each workspace's turns. A workspace without instruction files adds no tax. Files those instructions import are not followed.</p>
+  <p>A part with no data (no turns yet, no active hours, no known session folder) shows “n/a” and is left out. The remaining weights are rescaled, and the badge says “based on N of 4 parts”. The name shown next to the score (for example “Merge Wizard”) is a label for the score band.</p>
+
+  <h2 id="run">Running it</h2>
+  <pre># Development: Vite page on 127.0.0.1:4220, API on 127.0.0.1:4201
+npm install
+npm start
+
+# Packaged CLI: one server for page and API (default port 4220)
+npm run build
+orbit-finops --port 4300 --no-open      # --config &lt;path&gt;, --help, --version</pre>
+  <p>Configuration is read from the first file found: <code>--config</code>, <code>$ORBIT_CONFIG</code>, <code>./.orbitrc.json</code>, <code>./orbit.config.json</code>, <code>~/.orbitrc.json</code>, <code>~/.config/orbit/config.json</code> (<span class="src">config.ts</span>). Fields: <code>port</code> (the CLI's port after <code>--port</code> and <code>PORT</code>; default 4220), <code>currencySymbol</code>, <code>purchasedCredits</code>, <code>activePlan</code>, <code>pricing</code>, <code>budgets.dailyLimitUsd</code>, <code>budgets.weeklyLimitUsd</code> and <code>fleetFile</code>. Reading Copilot sessions needs the <code>sqlite3</code> tool on <code>PATH</code>.</p>
+
+  <h2 id="limits">Known limits</h2>
+  <div class="note">
+    <ul>
+      <li>Antigravity and Copilot token counts are estimates, and the fixed 150 input tokens per Antigravity model turn is an assumption. Both are labelled <code>estimated</code>, and the New Tokens card shows how many of the total are estimated.</li>
+      <li>Pacing only sees rate limits that Antigravity and Claude Code write into their records; Copilot hours are not counted. Instruction tax measures only the files in each session's folder, not files they import.</li>
+      <li>The packaged CLI and the development page (<code>npm start</code>) both use port 4220 on <code>127.0.0.1</code>, so only one runs at a time: whichever starts second exits with “Port 4220 is already in use”. Give the CLI another port with <code>--port</code>.</li>
+      <li>Orbit also reads the older Antigravity CLI layout (<code>conversation_summaries.db</code> via <code>sqlite3</code>, then that folder's <code>brain/</code> transcripts). Where that database is absent or unreadable it logs a warning and carries on.</li>
+    </ul>
+  </div>
+
+  <h2 id="caption">What the video shows, traced to code</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>In the video</th><th>Where it comes from</th></tr></thead>
+    <tbody>
+      <tr><td>Orbit in the homenet HUD: overlay mode, audit, lock verify, invariants</td><td>homenet manages this repository through its overlay; the HUD is homenet's, not Orbit's</td></tr>
+      <tr><td>Live plan, credit and list-price telemetry</td><td>Plan and credits from the config; spend from the parsed records at list prices; the page updates over <code>/api/live</code></td></tr>
+      <tr><td>Rule-based practice score (the “AI coach” card)</td><td>The formula above; no model is called. The recording predates measured pacing and instruction tax, so its breakdown still shows the older “fixed” tags; the card now shows “measured” or “n/a”</td></tr>
+      <tr><td>Light/dark theme</td><td>Key T or the header toggle (<span class="src">App.tsx</span>)</td></tr>
+      <tr><td>Workspace filter</td><td>Workspace and tool filters in the flight deck and activity feed</td></tr>
+      <tr><td>Five analysis tabs</td><td>The five tabs in the table above</td></tr>
+      <tr><td>Tooltips</td><td>Toggle with H (<span class="src">TooltipContext.tsx</span>)</td></tr>
+      <tr><td>Mini HUD</td><td><code>/?mode=mini</code> or key M (<span class="src">MiniHUD.tsx</span>)</td></tr>
+      <tr><td>Rescan, Markdown report and JSON ledger export</td><td>Rescan reloads <code>/api/overview</code>; Markdown goes to the clipboard; JSON downloads (<span class="src">exportLedger.ts</span>)</td></tr>
+    </tbody>
+  </table></div>
+
+  <footer>Checked against orbit-finops main at 1a92627 on 2026-12-05; source paths are relative to that repository. Licence: Apache-2.0. The practice scorecard adapts material from Microsoft's AI Engineering Coach under the MIT License.</footer>
+</main>
+<script src="../js/app.js"></script>
+</body>
+</html>

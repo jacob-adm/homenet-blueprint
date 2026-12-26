@@ -1,0 +1,89 @@
+[
+  {
+    "version": "1.2.5",
+    "date": "2026-12-25",
+    "homenet": "0.1.0",
+    "changes": [
+      "The banner page has its own tab icon, so it no longer depends on the one its host supplies."
+    ],
+    "digest": "4f352aeec681f467d7cc77bec74e13b611c7c608550ab1aed6095b790de90f81"
+  },
+  {
+    "version": "1.2.4",
+    "date": "2026-12-25",
+    "homenet": "0.1.0",
+    "changes": [
+      "The default guard rules also protect Codex's record of trust, and refuse auto-merge, a write to the default branch and making a repository public through a connected tool."
+    ],
+    "digest": "c565869be38023b72886f5411a9367ab3fc2ace4ed35e7a48f802df638e94a84"
+  },
+  {
+    "version": "1.2.3",
+    "date": "2026-12-25",
+    "homenet": "0.1.0",
+    "changes": [
+      "A table shows what was tested to work in Claude Code, Codex and Antigravity, and what was not tested.",
+      "Corrected: how each agent finds the instructions, where the signing key is, what the guard and the refusal record can and cannot do, and which paths homenet checks."
+    ],
+    "digest": "5070312a154f55e523f3f1f7377e9db12e94bfd163b2c1324aa5611d0b9cfe5c"
+  },
+  {
+    "version": "1.2.2",
+    "date": "2026-12-25",
+    "homenet": "0.1.0",
+    "changes": [
+      "The tool guard holds in Antigravity too: commands, file writes, connected tools and the freeze. Every failure of the hook is answered with a refusal."
+    ],
+    "digest": "b9cf94a986121bec6c8ec9e28633b115b3a9a76f16a489404ec8bff1627e7677"
+  },
+  {
+    "version": "1.2.1",
+    "date": "2026-12-25",
+    "homenet": "0.1.0",
+    "changes": [
+      "The tool guard in Codex is installed once for the machine and reviewed once, and homenet asks Codex whether it is in force.",
+      "The code map shows effects.py, which tries each part of homenet for the working score."
+    ],
+    "digest": "a80a36463992ee877b4f3ddfb7dbe3edffe6111c452b0ce5932b4ebf225919d9"
+  },
+  {
+    "version": "1.2.0",
+    "date": "2026-12-25",
+    "homenet": "0.1.0",
+    "changes": [
+      "Tool guard: calls to connected (MCP) tools are checked too, on the page and in the enforced controls diagram."
+    ],
+    "digest": "837d571de0df113433786b9e7642f18815aef145c27c79956d6733cff5919677"
+  },
+  {
+    "version": "1.1.1",
+    "date": "2026-12-25",
+    "homenet": "0.1.0",
+    "changes": [
+      "HUD walkthrough recorded again: it opens on Needs you, and every headline figure is measured."
+    ],
+    "digest": "a0602be0ad95cf29a646d3c7f1f357f67009a0cf86f73159fee8ba2d602f9b48"
+  },
+  {
+    "version": "1.1.0",
+    "date": "2026-12-24",
+    "homenet": "0.1.0",
+    "changes": [
+      "Command HUD: a new first tab, Needs you, lists what waits for the SysOp."
+    ],
+    "digest": "38410e7781c04596acd9427fb3aeab036c867610c5a128b7f4001d1941bfb210"
+  },
+  {
+    "version": "1.0.0",
+    "date": "2026-12-24",
+    "homenet": "0.1.0",
+    "changes": [
+      "First numbered version. Every page shows it and links to this history.",
+      "New look, shared with the Command HUD and Orbit FinOps, in dark and light themes. The menu also works on phones.",
+      "Command HUD: the Workspaces, Health and Reports tabs, the Repositories and Jobs reports, and a new recorded walkthrough.",
+      "Controls: a worktree per ticket, each repository's own instructions, skills across the fleet, and the usage report.",
+      "Diagrams: every HUD route, every module, 21 audit checks, and the order of the checks on a push."
+    ],
+    "digest": "eff7dd70c46fffe78f918931e53d15764af6d0a2412cbdb9688f85fe1259f615"
+  }
+]

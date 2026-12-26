@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 836" width="1180" height="836" role="img" aria-labelledby="t d">
+  <title id="t">Homenet Command HUD: Request Path, Routes &amp; Engines</title>
+  <desc id="d">homenet dashboard serves a single-page HUD from a ThreadingHTTPServer bound to 127.0.0.1 or localhost (any other host is refused). Every request passes the ApiAuth header check (Host, Origin and Referer must be loopback; a null Origin is refused) and, on /api/*, the launch token check; POST requests also need the token in a header. Routes then call the same engines the CLI uses: the fleet registry, the harness, the lock engine, the leak scan, the hook writer, the homenet CLI as a subprocess for whitelisted actions, the configured tracker, and two read-only reports: repositories (repos.py) and scheduled jobs (jobs.py).</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #0f172a; }
+      .h { font-size: 13px; font-weight: 700; fill: #0f172a; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .s { font-size: 11px; fill: #475569; } .why { font-size: 11px; font-style: italic; fill: #0f766e; }
+      .m { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10.5px; fill: #0f172a; }
+      .lane { font-size: 12px; font-weight: 700; fill: #1e3a8a; letter-spacing: 0.05em; }
+      .cmd { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10px; font-weight: 600; fill: #2563eb; }
+      .bad { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10px; font-weight: 700; fill: #b91c1c; }
+    </style>
+  </defs>
+  <rect width="1180" height="836" fill="#ffffff"/>
+
+  <!-- Lane 1: browser and server -->
+  <text x="24" y="26" class="lane">1. LAUNCH &amp; BROWSER (homenet dashboard · aliases ui, hud)</text>
+  <rect x="24" y="36" width="540" height="112" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+  <text x="40" y="58" class="h">Browser · single-page HUD</text>
+  <text x="40" y="78" class="s">• Opened at http://127.0.0.1:4200/?token=… (printed at launch)</text>
+  <text x="40" y="96" class="s">• GET / serves the embedded HTML/CSS/JS (no external assets)</text>
+  <text x="40" y="114" class="s">• Polls GET /api/fleet every 10 s; sends X-Homenet-Token</text>
+  <text x="40" y="134" class="why">Tabs: Needs you, Workspaces, Health, Reports (Repositories, Jobs). No build step.</text>
+
+  <rect x="616" y="36" width="540" height="112" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+  <text x="632" y="58" class="h">dashboard.py · DashboardServer</text>
+  <text x="632" y="78" class="s">• http.server.ThreadingHTTPServer, default port 4200</text>
+  <text x="632" y="96" class="s">• --host must be 127.0.0.1 or localhost; anything else exits 2</text>
+  <text x="632" y="114" class="s">• Token: secrets.token_urlsafe(32) in ~/.homenet/dashboard.token (0600)</text>
+  <text x="632" y="134" class="s">• Reused across restarts; --rotate-token issues a new one</text>
+  <path d="M564,92 L612,92" stroke="#475569" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- Lane 2: gates -->
+  <text x="24" y="182" class="lane">2. REQUEST GATES · EVERY REQUEST, IN ORDER</text>
+  <rect x="24" y="192" width="350" height="122" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
+  <text x="40" y="214" class="h">Gate 1 · ApiAuth headers</text>
+  <text x="40" y="234" class="s">• Host ∈ 127.0.0.1, localhost, ::1 (port allowed)</text>
+  <text x="40" y="252" class="s">• Origin and Referer, if sent, must be loopback</text>
+  <text x="40" y="270" class="s">• Origin: null is refused</text>
+  <text x="40" y="298" class="bad">fail → 403 Forbidden</text>
+
+  <rect x="414" y="192" width="350" height="122" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
+  <text x="430" y="214" class="h">Gate 2 · Launch token (/api/*)</text>
+  <text x="430" y="234" class="s">• Authorization: Bearer, X-Homenet-Token or ?token=</text>
+  <text x="430" y="252" class="s">• hmac.compare_digest (constant time)</text>
+  <text x="430" y="270" class="s">• GET / itself needs no token</text>
+  <text x="430" y="298" class="bad">fail → 401 Unauthorized</text>
+
+  <rect x="804" y="192" width="352" height="122" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
+  <text x="820" y="214" class="h">Gate 3 · CSRF (every POST)</text>
+  <text x="820" y="234" class="s">• Token must arrive in a header:</text>
+  <text x="820" y="252" class="s">  X-Homenet-Token or Authorization: Bearer</text>
+  <text x="820" y="270" class="s">• ?token= alone cannot mutate anything</text>
+  <text x="820" y="298" class="bad">fail → 403 Forbidden</text>
+  <path d="M374,253 L410,253" stroke="#475569" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M764,253 L800,253" stroke="#475569" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- Lane 3: routes -->
+  <text x="24" y="348" class="lane">3. ROUTES · WHAT THE HUD CAN READ AND DO</text>
+  <rect x="24" y="358" width="270" height="176" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="40" y="380" class="h">Read (GET)</text>
+  <text x="40" y="398" class="m">/api/fleet</text>
+  <text x="180" y="398" class="m">/api/needs</text>
+  <text x="40" y="413" class="m">/api/health</text>
+  <text x="40" y="428" class="m">/api/presets</text>
+  <text x="40" y="443" class="m">/api/diff/&lt;project&gt;</text>
+  <text x="40" y="458" class="m">/api/tickets/issues</text>
+  <text x="40" y="473" class="m">/api/repos</text>
+  <text x="40" y="488" class="m">/api/jobs</text>
+  <text x="40" y="503" class="m">/api/jobs/log?label=</text>
+  <text x="40" y="524" class="why">No side effects.</text>
+
+  <rect x="314" y="358" width="270" height="176" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="330" y="380" class="h">Check (POST)</text>
+  <text x="330" y="402" class="m">/api/audit/&lt;project&gt;</text>
+  <text x="330" y="420" class="m">/api/audit-all</text>
+  <text x="330" y="438" class="m">/api/verify/&lt;project&gt;</text>
+  <text x="330" y="456" class="m">/api/leakscan/&lt;project&gt;</text>
+  <text x="330" y="518" class="why">Audit results kept in the fleet catalog.</text>
+
+  <rect x="604" y="358" width="270" height="176" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="620" y="380" class="h">Change (POST)</text>
+  <text x="620" y="402" class="m">/api/sync/&lt;project&gt;</text>
+  <text x="620" y="420" class="m">/api/sync-file/&lt;project&gt;</text>
+  <text x="620" y="438" class="m">/api/lock/reconcile/&lt;project&gt;</text>
+  <text x="620" y="456" class="m">/api/hooks/install/&lt;project&gt;</text>
+  <text x="620" y="474" class="m">/api/fleet/enroll</text>
+  <text x="620" y="492" class="m">/api/fleet/unenroll</text>
+  <text x="620" y="518" class="why">Writes harness files, lock or hooks.</text>
+
+  <rect x="894" y="358" width="262" height="84" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="910" y="380" class="h">Run (POST)</text>
+  <text x="910" y="402" class="m">/api/run/&lt;project&gt;</text>
+  <text x="910" y="420" class="cmd">audit | verify | precommit | test</text>
+  <text x="910" y="436" class="s">any other action → 400</text>
+
+  <rect x="894" y="450" width="262" height="84" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="910" y="472" class="h">Tickets (POST)</text>
+  <text x="910" y="494" class="m">/api/tickets/create</text>
+  <text x="910" y="512" class="m">/api/tickets/transition</text>
+  <text x="910" y="528" class="s">old /api/jira/* paths still answer</text>
+
+  <!-- Lane 4: engines -->
+  <text x="24" y="568" class="lane">4. ENGINES · THE SAME CODE THE CLI RUNS</text>
+  <rect x="24" y="578" width="1132" height="226" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="1.2"/>
+  <rect x="40" y="594" width="200" height="118" rx="8" fill="#ffffff" stroke="#86efac"/>
+  <text x="56" y="616" class="h">fleet.py</text>
+  <text x="56" y="636" class="s">FleetRegistry</text>
+  <text x="56" y="654" class="s">~/.homenet/fleet.json</text>
+  <text x="56" y="672" class="s">audit_project, verify_project,</text>
+  <text x="56" y="690" class="s">register, unregister</text>
+
+  <rect x="256" y="594" width="200" height="118" rx="8" fill="#ffffff" stroke="#86efac"/>
+  <text x="272" y="616" class="h">harness.py · lock.py</text>
+  <text x="272" y="636" class="s">ContextHarness: sync, diff</text>
+  <text x="272" y="654" class="s">PromptLockEngine: reconcile</text>
+  <text x="272" y="672" class="s">the lock after a reviewed</text>
+  <text x="272" y="690" class="s">change</text>
+
+  <rect x="472" y="594" width="200" height="118" rx="8" fill="#ffffff" stroke="#86efac"/>
+  <text x="488" y="616" class="h">leakscan.py · hooks</text>
+  <text x="488" y="636" class="s">leakscan.scan on the</text>
+  <text x="488" y="654" class="s">project's staged index</text>
+  <text x="488" y="672" class="s">_write_hook: pre-commit</text>
+  <text x="488" y="690" class="s">and pre-push</text>
+
+  <rect x="688" y="594" width="220" height="118" rx="8" fill="#ffffff" stroke="#86efac"/>
+  <text x="704" y="616" class="h">homenet CLI (subprocess)</text>
+  <text x="704" y="636" class="s">/api/run starts a child process:</text>
+  <text x="704" y="654" class="m">homenet audit|verify|precommit</text>
+  <text x="704" y="672" class="m">homenet test --cmd &lt;test_cmd&gt;</text>
+  <text x="704" y="690" class="s">test needs the project's test_cmd</text>
+
+  <rect x="924" y="594" width="216" height="118" rx="8" fill="#ffffff" stroke="#86efac"/>
+  <text x="940" y="616" class="h">tracker.py</text>
+  <text x="940" y="636" class="s">Configured tracker:</text>
+  <text x="940" y="654" class="s">Jira, Redmine or Azure DevOps</text>
+  <text x="940" y="672" class="s">none configured → the panel</text>
+  <text x="940" y="690" class="s">says so instead of failing</text>
+
+  <rect x="40" y="726" width="540" height="62" rx="8" fill="#ffffff" stroke="#86efac"/>
+  <text x="56" y="748" class="h">repos.py · Repositories report</text>
+  <text x="56" y="766" class="s">Git folders under repos_root and saved GitHub traffic; never calls GitHub.</text>
+  <text x="56" y="780" class="s">Asks a Gitea server, without a login, whether a repository is visible.</text>
+  <rect x="600" y="726" width="540" height="62" rx="8" fill="#ffffff" stroke="#86efac"/>
+  <text x="616" y="748" class="h">jobs.py · Jobs report (macOS)</text>
+  <text x="616" y="766" class="s">Launch agents in ~/Library/LaunchAgents, launchctl print, and the jobs' own logs.</text>
+  <text x="616" y="780" class="s">Starts, stops and changes nothing.</text>
+
+  <path d="M159,534 L140,590" stroke="#475569" stroke-width="1.2" fill="none" marker-end="url(#arrow)"/>
+  <path d="M449,534 L560,590" stroke="#475569" stroke-width="1.2" fill="none" marker-end="url(#arrow)"/>
+  <path d="M739,534 L356,590" stroke="#475569" stroke-width="1.2" fill="none" marker-end="url(#arrow)"/>
+  <path d="M1025,442 L800,590" stroke="#475569" stroke-width="1.2" fill="none" marker-end="url(#arrow)"/>
+  <path d="M1025,534 L1032,590" stroke="#475569" stroke-width="1.2" fill="none" marker-end="url(#arrow)"/>
+
+  <text x="590" y="824" class="s" text-anchor="middle">Every route name, gate and status code above is read from homenet/dashboard.py.</text>
+</svg>

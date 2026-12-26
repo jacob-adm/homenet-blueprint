@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 820" width="1180" height="820" role="img" aria-labelledby="t d">
+  <title id="t">Homenet Multi-Tool Overlay Architecture &amp; Discovery Adapters</title>
+  <desc id="d">Harness files live in ~/.homenet on the developer workstation. The target repository only tracks pure product code. AGENTS.md serves as the universal directory router (under 120 lines), while tool-specific entry adapters (CLAUDE.local.md, ~/.gemini/GEMINI.md, GEMINI.md) point Claude Code, Codex and Antigravity to the same instructions and skills without changing git status. Other agents that read AGENTS.md get the same pointer, not tested.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/>
+    </marker>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #0f172a; }
+      .h { font-size: 13px; font-weight: 700; fill: #0f172a; }
+      .s { font-size: 11px; fill: #475569; }
+      .m { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11px; }
+      .lbl { font-size: 11px; font-weight: 600; fill: #334155; }
+      .lane { font-size: 12px; font-weight: 700; fill: #1e3a8a; letter-spacing: 0.05em; }
+      .tool { font-size: 13px; font-weight: 700; fill: #0f172a; }
+      .why { font-size: 10px; font-style: italic; fill: #64748b; }
+      .badge { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10px; font-weight: 700; }
+    </style>
+  </defs>
+  <rect width="1180" height="820" fill="#ffffff"/>
+
+  <!-- Top Left: Workstation Panel -->
+  <rect x="24" y="20" width="540" height="520" rx="12" fill="#f8faff" stroke="#3b6fd8" stroke-width="1.5"/>
+  <text x="44" y="46" class="lane">DEVELOPER WORKSTATION · ~/.homenet/</text>
+  <text x="44" y="66" class="s">Workstation authority. Securely isolated; never committed to product git repos.</text>
+
+  <!-- Global configs -->
+  <rect x="40" y="80" width="508" height="96" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="54" y="99" class="m" font-weight="700">config.json</text><text x="240" y="99" class="s">Identity, default preset, leak scan patterns</text>
+  <text x="54" y="116" class="m" font-weight="700">receipts/</text><text x="240" y="116" class="s">Test receipt archive: chain log and SSH seals</text>
+  <text x="54" y="133" class="m" font-weight="700">runtime/</text><text x="240" y="133" class="s">Copy that git and agent hooks run (runtime update)</text>
+  <text x="54" y="150" class="m" font-weight="700">doctrine/rules/*.md</text><text x="240" y="150" class="s">8 canonical repo-independent doctrine rules</text>
+  <text x="54" y="167" class="m" font-weight="700">fleet.json</text><text x="240" y="167" class="s">Enrolled repository telemetry &amp; health registry</text>
+
+  <!-- Overlay Drawer Box -->
+  <rect x="40" y="190" width="508" height="334" rx="8" fill="#ffffff" stroke="#3b6fd8"/>
+  <text x="54" y="214" class="m" font-weight="700">overlays/&lt;repo-id&gt;/</text>
+  <text x="260" y="214" class="s">repo-id = name + sha256(canonical_path)[:8]</text>
+
+  <!-- The core distinction: Router vs Doctrine -->
+  <rect x="54" y="228" width="480" height="42" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="66" y="246" class="m" font-weight="700">AGENTS.md</text>
+  <text x="170" y="246" class="h">Universal Directory Router (&lt;120 lines)</text>
+  <text x="66" y="261" class="s">Tool-agnostic directory map: indexes rules, skills &amp; telemetry per task.</text>
+
+  <rect x="54" y="276" width="480" height="42" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="66" y="294" class="m" font-weight="700">GEMINI.md</text>
+  <text x="170" y="294" class="h">Core Engineering Doctrine &amp; Security</text>
+  <text x="66" y="309" class="s">Karpathy tenets, security floors, falsifiability floor &amp; Dual-Approval Gate.</text>
+
+  <!-- Overlay Files Listing -->
+  <text x="54" y="338" class="m" font-weight="700">repo-profile.md</text><text x="240" y="338" class="s">Auto-generated stack telemetry &amp; priming context</text>
+  <text x="54" y="355" class="m" font-weight="700">.agents/rules/*.md</text><text x="240" y="355" class="s">Canonical modular doctrine rules (8 files)</text>
+  <text x="54" y="372" class="m" font-weight="700">.agents/skills/*</text><text x="240" y="372" class="s">On-demand executable agent runbooks (7 skills)</text>
+  <text x="54" y="389" class="m" font-weight="700">.agents/guard-rules.json</text><text x="240" y="389" class="s">Tool guard rules, pinned by homenet.lock</text>
+  <text x="54" y="406" class="m" font-weight="700">scripts/jira.py,slack.py</text><text x="240" y="406" class="s">Ticket shim &amp; Slack CLIs (stdlib only)</text>
+  <text x="54" y="423" class="m" font-weight="700">homenet.lock</text><text x="240" y="423" class="s">Cryptographically sealed SHA-256 PromptOps manifest</text>
+  <text x="54" y="440" class="m" font-weight="700">test-receipt.json</text><text x="240" y="440" class="s">Tamper-evident verification receipt + 24h TTL decay</text>
+  <text x="54" y="457" class="m" font-weight="700">overlay.json</text><text x="240" y="457" class="s">Metadata, test command &amp; overlay timestamps</text>
+
+  <rect x="54" y="478" width="480" height="34" rx="6" fill="#effaf3" stroke="#2f9e5b"/>
+  <text x="66" y="499" class="why" fill="#166534" font-weight="600">Single Source of Truth: All AI tools converge on this identical overlay harness.</text>
+
+  <!-- Top Right: Target Repository Panel -->
+  <rect x="590" y="20" width="566" height="520" rx="12" fill="#f6fcf8" stroke="#2f9e5b" stroke-width="1.5"/>
+  <text x="610" y="46" class="lane" fill="#166534">TARGET REPOSITORY · my-app/ (THE PURE PRODUCT WORKSPACE)</text>
+  <text x="610" y="66" class="s">Clean application repository. Only pure application source files are tracked in git.</text>
+
+  <!-- Tracked Product Files -->
+  <rect x="606" y="80" width="534" height="96" rx="8" fill="#ffffff" stroke="#2f9e5b"/>
+  <text x="620" y="104" class="lbl" fill="#166534">Tracked in Git &amp; Pushed to Remote </text>
+  <text x="620" y="126" class="m">src/ · tests/ · package.json · README.md</text>
+  <text x="620" y="146" class="s">Application code only. Contains ZERO Homenet tooling or AI config files.</text>
+  <text x="620" y="164" class="s">Result: git status --porcelain is 100% clean ("").</text>
+
+  <!-- Git-Excluded Local Overlay Discovery -->
+  <rect x="606" y="190" width="534" height="334" rx="8" fill="#ffffff" stroke="#64748b" stroke-dasharray="6 4"/>
+  <text x="620" y="214" class="lbl">Clone-Local Multi-Tool Discovery (Git-Excluded via .git/info/exclude)</text>
+
+  <!-- AGENTS.md untracked pointer -->
+  <rect x="620" y="226" width="506" height="38" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="632" y="244" class="m" font-weight="700">AGENTS.md</text>
+  <text x="730" y="244" class="s">pointer: @&lt;overlay&gt;/AGENTS.md</text>
+  <text x="632" y="257" class="why">Read by Codex and Antigravity; other agents not tested</text>
+
+  <!-- CLAUDE.local.md untracked pointer -->
+  <rect x="620" y="270" width="506" height="38" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="632" y="288" class="m" font-weight="700">CLAUDE.local.md</text>
+  <text x="765" y="288" class="s">pointer: @&lt;overlay&gt;/AGENTS.md</text>
+  <text x="632" y="301" class="why">Read by Claude Code, after it asks you once</text>
+
+  <!-- Symlinks Table -->
+  <text x="620" y="332" class="m">.agents/rules/*</text><text x="770" y="332" class="s">symlinks to overlay doctrine rules</text>
+  <text x="620" y="352" class="m">.agents/skills/*</text><text x="770" y="352" class="s">symlinks to overlay capability runbooks</text>
+  <text x="620" y="372" class="m">.claude/skills/*</text><text x="770" y="372" class="s">symlinks for Claude Code skills</text>
+  <text x="620" y="392" class="m">.git/info/exclude</text><text x="770" y="392" class="s">hides pointers, symlinks, agent hook files &amp; .agents/</text>
+
+  <!-- Hooks Block -->
+  <rect x="620" y="401" width="506" height="66" rx="6" fill="#fefce8" stroke="#ca8a04"/>
+  <text x="632" y="416" class="m">.git/hooks/pre-commit</text><text x="830" y="416" class="s">runs homenet precommit</text>
+  <text x="632" y="431" class="m">.git/hooks/pre-push</text><text x="830" y="431" class="s">runs homenet prepush (100% floor)</text>
+  <text x="632" y="446" class="m">.claude/settings.local.json</text><text x="830" y="446" class="s">tool guard and session reports, Claude Code</text>
+  <text x="632" y="461" class="m">~/.codex, ~/.gemini/config</text><text x="830" y="461" class="s">not in the repository: tool guard hooks</text>
+
+  <text x="620" y="482" class="s">Automatic Hook Wiring: inject arms them unless --no-hooks (git) or --no-session-guard (agents).</text>
+  <text x="620" y="500" class="s">Clean Teardown: homenet clean removes pointers, symlinks &amp; exclude entries cleanly.</text>
+
+  <!-- Connectors between panels -->
+  <path d="M620,244 C580,244 565,244 548,244" fill="none" stroke="#3b6fd8" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+  <path d="M620,288 C580,288 565,248 548,248" fill="none" stroke="#3b6fd8" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+  <path d="M620,342 C580,342 565,370 548,370" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#arrow)"/>
+  <text x="578" y="238" class="lbl" text-anchor="middle">@import</text>
+  <text x="578" y="360" class="lbl" text-anchor="middle">symlinks</text>
+
+  <!-- Bottom Panel: Multi-Tool Sniffing & Entrypoint Adapters -->
+  <rect x="24" y="556" width="1132" height="240" rx="12" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+  <text x="44" y="582" class="lane" fill="#334155">3. TOOL-AGNOSTIC ROUTING VS. VENDOR-NATIVE ADAPTERS (HOW EACH AI TOOL CONNECTS)</text>
+
+  <!-- Column 1: Codex CLI -->
+  <rect x="44" y="596" width="354" height="146" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="60" y="620" class="tool">Codex CLI</text>
+  <text x="60" y="642" class="s">1. Sniffs repository root for:</text><text x="210" y="642" class="m" font-weight="700">AGENTS.md</text>
+  <text x="60" y="662" class="s">2. Sees the pointer:</text><text x="210" y="662" class="m">@&lt;overlay&gt;/AGENTS.md</text>
+  <text x="60" y="682" class="s">3. Finds skills in:</text><text x="210" y="682" class="m">.agents/skills/*</text>
+  <text x="60" y="704" class="s">4. Runs the tool guard once you trust its hook.</text>
+  <text x="60" y="726" class="why">Reads the instructions when the job asks for them.</text>
+
+  <!-- Column 2: Claude Code CLI -->
+  <rect x="413" y="596" width="354" height="146" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="429" y="620" class="tool">Claude Code CLI</text>
+  <text x="429" y="642" class="s">1. Sniffs repository root for:</text><text x="580" y="642" class="m" font-weight="700">CLAUDE.local.md</text>
+  <text x="429" y="662" class="s">2. Reads untracked pointer:</text><text x="580" y="662" class="m">@&lt;overlay&gt;/AGENTS.md</text>
+  <text x="429" y="682" class="s">3. Auto-registers tools from:</text><text x="605" y="682" class="m">.claude/skills/*</text>
+  <text x="429" y="704" class="s">4. Runs the tool guard and session reports.</text>
+  <text x="429" y="726" class="why">Loads the instructions after you accept its question.</text>
+
+  <!-- Column 3: Antigravity CLI -->
+  <rect x="782" y="596" width="354" height="146" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="798" y="620" class="tool">Antigravity CLI</text>
+  <text x="798" y="642" class="s">1. Sniffs workspace for:</text><text x="940" y="642" class="m" font-weight="700">AGENTS.md</text>
+  <text x="798" y="662" class="s">2. Global rules pointer:</text><text x="940" y="662" class="m">~/.gemini/GEMINI.md block</text>
+  <text x="798" y="682" class="s">3. Finds skills in:</text><text x="940" y="682" class="m">.agents/skills/*</text>
+  <text x="798" y="704" class="s">4. Runs the tool guard before every tool call.</text>
+  <text x="798" y="726" class="why">Found a skill in 3 of 6 runs of the same job.</text>
+
+  <!-- Explanatory footer banner -->
+  <rect x="44" y="756" width="1092" height="28" rx="6" fill="#f1f5f9"/>
+  <text x="590" y="775" class="lbl" text-anchor="middle" fill="#334155">Architectural Principle: AGENTS.md is the universal directory router (&lt;120 lines); GEMINI.md, CLAUDE.local.md and the ~/.gemini/GEMINI.md block are thin adapters onto the same doctrine.</text>
+</svg>

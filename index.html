@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Homenet Blueprint — Interactive Architecture & Turnkey AI Recreation Portal</title>
+  <meta name="description" content="Complete architectural blueprint, interactive SVG diagrams, mathematical formulas, and turnkey AI prompt to recreate Homenet from scratch in standard library Python 3.">
+  
+  <!-- Modern Typography from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <script>
+    /* Before the first paint: the saved theme, else the system's */
+    (function () {
+      var theme = null;
+      try { theme = localStorage.getItem('homenet-site-theme'); } catch (e) {}
+      if (theme !== 'light' && theme !== 'dark') theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/svg+xml" href="assets/homenet-logo.svg">
+</head>
+<body>
+
+  <!-- Sticky Navbar -->
+  <header class="site-header">
+    <div class="header-row">
+      <div class="brand">
+        <a href="./"><img class="brand-icon" src="assets/homenet-logo.svg" alt="Homenet blueprint home"></a>
+        <div>
+          <div class="brand-title">
+            <a href="./">Homenet Blueprint</a>
+            <a class="brand-tag site-version" href="versions/" title="Version history of this site">Site v1.2.5</a>
+          </div>
+          <div class="brand-sub">Architecture of the agent context harness for the human SysOp</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="search-btn" class="btn" title="Search commands and formulas (Cmd+K)">Search <span class="brand-sub">⌘K</span></button>
+        <button class="btn btn-primary" data-copy-target="master-prompt-code" data-label="Master Turnkey Prompt copied to clipboard!">Copy Master Prompt</button>
+        <button id="theme-toggle" class="btn" type="button" aria-label="Switch between light and dark theme">Theme</button>
+      </div>
+    </div>
+    <nav class="hud-menu" aria-label="Main menu">
+      <a href="#diagrams">Diagrams</a>
+      <a href="#section-1">Modules</a>
+      <a href="#section-2">Overlay</a>
+      <a href="#section-3">Hooks</a>
+      <a href="#section-4">Lock</a>
+      <a href="#section-5">Evolver</a>
+      <a href="#section-6">Command HUD</a>
+      <a href="#section-controls">Controls</a>
+      <a href="#section-7">README</a>
+      <a href="orbit-finops/">Orbit FinOps</a>
+      <a href="versions/">Versions</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-pill">
+      <span class="neu-led"></span><span>Zero Third-Party Dependencies</span> · <span>Python 3.9+ Standard Library</span>
+    </div>
+    <h1 class="hero-title">The Complete Homenet System & Architecture Blueprint</h1>
+    <p class="hero-subtitle">
+      Agent context harness for the human SysOp, PromptOps lockfile engine, and an evolver loop that files findings as tickets, hands them to your agent under gates, and opens PRs you approve (one full run so far, in a sandbox repository). Each section below describes one subsystem as it exists in the current build, with the tests that gate it.
+    </p>
+
+    <div class="hero-stats">
+      <div class="stat-card">
+        <div class="stat-value">0</div>
+        <div class="stat-label">Dependencies (Pure Stdlib)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">100%</div>
+        <div class="stat-label">Test Pass Floor (1,000+ Tests)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">39</div>
+        <div class="stat-label">Argparse CLI Subcommands</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">0%</div>
+        <div class="stat-label">Repo Pollution (Overlay Mode)</div>
+      </div>
+    </div>
+
+    <div class="hero-cta">
+      <button class="btn btn-primary btn-large" data-copy-target="master-prompt-code" data-label="Master Turnkey Prompt copied!">
+        Copy Turnkey AI Prompt
+      </button>
+      <a href="#diagrams" class="btn btn-large">
+        Explore 7 Architecture Diagrams
+      </a>
+      <a href="assets/linkedin_cover_1920x1080.png" download="homenet-cover-1920x1080.png" class="btn btn-large">
+        Download Banner (1920x1080)
+      </a>
+    </div>
+
+    <!-- Demo videos -->
+    <div style="margin: 2.5rem auto 0; max-width: 960px; text-align: left;">
+      <div class="card" id="hud-demo" style="margin: 1.5rem 0 0;">
+        <div class="card-header">
+          <h3 class="card-title">HUD Walkthrough (5 min)</h3>
+          <span style="font-size: 0.75rem; color: var(--text-dim); font-family: var(--font-mono);">Recorded with Playwright</span>
+        </div>
+        <video controls preload="none" playsinline poster="media/hud-demo-poster.jpg" style="width: 100%; height: auto; display: block; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); background: #000;" aria-label="Narrated walkthrough of the Homenet Fleet HUD">
+          <source src="media/hud-demo.mp4" type="video/mp4">
+          Your browser cannot play this video. <a href="media/hud-demo.mp4">Download the MP4</a>.
+        </video>
+        <p style="font-size: 0.85rem; margin-top: 0.75rem;">Needs you · light/dark theme · privacy mode · enroll → audit → test · Audit All · drift → details → reconcile → verify · leak scan → git hooks · details, search &amp; filters · Health, Repositories &amp; Jobs · ⌘K palette · ticket transition &amp; Gherkin ticket · unenroll.</p>
+        <p style="font-size: 0.75rem; color: var(--text-dim); margin-top: 0.35rem;">Recorded against a throwaway demo fleet. Tracker responses, and the pull request and question under Needs you, are samples added in the browser. Reproduce with <code>scripts/demo/record_hud_demo.sh</code>.</p>
+      </div>
+      <div class="card" id="orbit-demo" style="margin: 1.5rem 0 0;">
+        <div class="card-header">
+          <h3 class="card-title">orbit-finops under homenet (3 min)</h3>
+          <span style="font-size: 0.75rem; color: var(--text-dim); font-family: var(--font-mono);">Real data · recorded live</span>
+        </div>
+        <video controls preload="none" playsinline poster="media/orbit-demo-poster.jpg" style="width: 100%; height: auto; display: block; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); background: #000;" aria-label="Narrated walkthrough of orbit-finops managed by homenet">
+          <source src="media/orbit-demo.mp4" type="video/mp4">
+          Your browser cannot play this video. <a href="media/orbit-demo.mp4">Download the MP4</a>.
+        </video>
+        <p style="font-size: 0.85rem; margin-top: 0.75rem;">orbit-finops in the homenet HUD (overlay mode, audit, lock verify, invariants) · live plan, credit &amp; list-price telemetry · rule-based practice score · light/dark theme · workspace filter · five analysis tabs · tooltips · mini HUD · rescan, Markdown report &amp; JSON ledger export.</p>
+        <p style="font-size: 0.75rem; color: var(--text-dim); margin-top: 0.35rem;">Recorded on the SysOp's real local session data; only the account e-mail is blurred. Reproduce with <code>scripts/demo/record_orbit_demo.sh</code>. How orbit-finops is built, traced to its code: <a href="orbit-finops/">orbit-finops blueprint</a>.</p>
+        <a href="orbit-finops/" class="btn" style="margin-top: 0.75rem; font-size: 0.85rem; padding: 0.5rem 1rem;">Open the orbit-finops blueprint</a>
+      </div>
+    </div>
+
+    <div style="margin: 2.5rem auto 0; max-width: 960px; border-radius: 12px; overflow: hidden; border: 1px solid var(--border-color); box-shadow: var(--neu-flat);">
+      <img src="assets/linkedin_cover_1920x1080.jpg" alt="Homenet Architecture Banner" style="width: 100%; height: auto; display: block;" loading="eager">
+    </div>
+  </section>
+
+  <!-- Main Content Container -->
+  <main class="container">
+
+    <!-- Interactive Diagram Showcase -->
+    <section id="diagrams" class="spec-section">
+      <div class="section-header">
+        <div>
+          <div class="section-tag">Interactive Visual Architecture</div>
+          <h2 class="section-title">The 7 Core Architectural Blueprints</h2>
+          <p class="section-desc">Switch between diagrams below to inspect each subsystem's data flow, FSM states, and cryptographic verification boundaries.</p>
+        </div>
+      </div>
+
+      <div class="diagram-showcase">
+        <div class="diagram-toolbar">
+          <div class="diagram-tabs">
+            <button class="diagram-tab active" data-diagram="module-map">1. Module Map & CLI</button>
+            <button class="diagram-tab" data-diagram="overlay">2. Overlay Isolation</button>
+            <button class="diagram-tab" data-diagram="commit-pipeline">3. Dual-Hook Verification</button>
+            <button class="diagram-tab" data-diagram="lockfile">4. PromptOps Lockfile</button>
+            <button class="diagram-tab" data-diagram="evolver">5. Evolver Loop</button>
+            <button class="diagram-tab" data-diagram="hud">6. Command HUD</button>
+            <button class="diagram-tab" data-diagram="controls">7. Enforced Controls</button>
+          </div>
+          <div class="diagram-actions">
+            <a id="diagram-jump-btn" href="#section-1" class="btn" style="font-size: 0.75rem; padding: 0.35rem 0.75rem;">
+              Jump to Section Spec ↓
+            </a>
+          </div>
+        </div>
+
+        <div class="diagram-stage">
+          <img id="active-diagram-img" src="diagrams/module-map.svg" alt="Standard Library Module Topology & CLI Map" class="diagram-svg">
+        </div>
+
+        <div style="padding: 1.25rem; border-top: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+          <div>
+            <div id="diagram-title" style="font-weight: 700; color: var(--text-main);">Standard Library Module Topology & CLI Map</div>
+            <div id="diagram-desc" style="font-size: 0.85rem; color: var(--text-muted);">Visual map of the 39-subcommand argparse CLI router, the core engines, the enforced controls, reports and ticket worktrees, foundation modules, and rendered ChatOps automation scripts.</div>
+          </div>
+          <button class="btn btn-copy" data-copy-text="file: site/diagrams/module-map.svg" data-label="Diagram path copied!">
+            Copy Diagram Ref
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1 -->
+    <section id="section-1" class="spec-section">
+      <div class="section-header">
+        <div>
+          <div class="section-tag">Section 1 · Foundation</div>
+          <h2 class="section-title">Standard Library Module Map & CLI Dispatcher</h2>
+          <p class="section-desc">Single-package standard library Python 3 layout with a 39-subcommand argparse router and zero third-party packages.</p>
+        </div>
+        <button class="btn btn-copy" data-copy-target="section-1-tree" data-label="Repository layout copied!">
+          Copy File Tree
+        </button>
+      </div>
+
+      <div class="spec-grid">
+        <div class="card" style="grid-column: 1 / -1;">
+          <div class="card-header">
+            <h3 class="card-title">Complete Package Directory Tree</h3>
+            <span style="font-size: 0.75rem; color: var(--text-dim); font-family: var(--font-mono);">Python 3.9+ Stdlib</span>
+          </div>
+          <div class="code-block">
+            <pre id="section-1-tree" class="code-pre">homenet/
+├── homenet/
+│   ├── __init__.py
+│   ├── cli.py             # 39-subcommand argparse router
+│   ├── harness.py         # Multi-tool overlay & vendored injector
+│   ├── clean.py           # Clean overlay teardown engine
+│   ├── audit.py           # 21-point dual-score doctrine auditor
+│   ├── effects.py         # Working score: tries each part
+│   ├── lock.py            # PromptOps lockfile, SSH and HMAC signature checks
+│   ├── receipt.py         # Cryptographic test receipt recorder (24h TTL)
+│   ├── leakscan.py        # Staged git index scanner (mode 120000 symlinks)
+│   ├── fleet.py           # Multi-repo catalog (~/.homenet/fleet.json)
+│   ├── dashboard.py       # Loopback live Command HUD daemon (ApiAuth pinned)
+│   ├── repos.py           # Read-only repository list for the Command HUD
+│   ├── jobs.py            # Read-only list of scheduled jobs for the Command HUD
+│   ├── needs.py           # Read-only list of what waits for the SysOp, for the Command HUD
+│   ├── config.py          # ~/.homenet/config.json loader & schema validator
+│   ├── gitpaths.py        # Git toplevel, worktree & exclude path resolver
+│   ├── overlay.py         # Repo ID calculation & overlay directory manager
+│   ├── registry.py        # Canonical rule and preset registry
+│   ├── migrate.py         # Vendored-to-overlay migration
+│   ├── card.py            # Harness Card disclosure (homenet card)
+│   ├── forge.py           # Pull requests on Gitea, GitHub or Bitbucket (homenet pr)
+│   ├── approvals.py       # Ties the SysOp's approve to the commit that was shown
+│   ├── tracker.py         # Tickets in Jira, Redmine or Azure DevOps (homenet ticket)
+│   ├── features.py        # Evidence-derived backlog status (homenet features)
+│   ├── runtime.py         # Stable runtime copy the git and agent hooks run
+│   ├── sessionguard.py    # Agent hooks: tool guard (Claude Code, Codex, Antigravity); session reports, approvals (Claude Code)
+│   ├── ticketrefs.py      # Ticket and pull request numbers in the lines a commit adds
+│   ├── toolguard.py       # Tool guard: refuses calls the signed guard rules forbid, names the door
+│   ├── repobrief.py       # Gives an agent another repository's instructions before it changes it
+│   ├── pushtests.py       # The test command a push runs, or the separate gate that runs the tests
+│   ├── fleetskills.py     # Shared and per-repository skills across the fleet (homenet fleet skills)
+│   ├── guardfleet.py      # Tool guard across the fleet: reports where it is missing, installs and signs it
+│   ├── antigravity.py     # The tool guard in Antigravity: its hook file, its calls, the answer it obeys
+│   ├── codexhooks.py      # Asks the Codex CLI whether it runs the tool guard in each repository
+│   ├── machinestate.py    # Machine states a guard rule can depend on: Mac in use, Docker down, low disk
+│   ├── shellread.py       # Shell reader: splits a command line into simple commands for the tool guard
+│   ├── ledger.py          # Hash-chained refusal ledger (homenet refusals)
+│   ├── fleetmode.py       # Fleet mode run, drain, freeze (homenet fleet, homenet status)
+│   ├── worktrees.py       # Ticket worktrees: created at start, removed after merge
+│   ├── testenv.py         # The Python and environment a repository's tests run with
+│   ├── rulings.py         # Decisions with evidence, kept as tracker tickets (homenet ruling)
+│   ├── provisionals.py    # Temporary choices and the triggers that end them
+│   ├── digest.py          # SysOp digest: open rulings, merges, refusals, receipt gaps
+│   ├── delivery.py        # Rule compliance per period (homenet audit --delivery)
+│   ├── skills.py          # Skill folders of each agent, and the open Agent Skills format
+│   ├── usage.py           # What each part did in a period (homenet audit --usage)
+│   ├── proof.py           # Runs the proof of each acceptance criterion (homenet proof)
+│   ├── pushread.py        # What a git push would update, for the tool guard
+│   ├── hookread.py        # Whether a command skips or removes the git hooks, for the tool guard
+│   ├── evidence.py        # Per-criterion test evidence for a pull request (homenet pr open)
+│   ├── prreview.py        # Second agent's review of a change, shown in the pull request (homenet pr review)
+│   ├── knowledge.py       # Rule reasons and sourced knowledge rows, checked by the audit
+│   ├── junit.py           # Runs unittest tests and writes a JUnit XML report
+│   ├── sshsig.py          # SSH signatures through ssh-keygen -Y sign and -Y verify
+│   ├── hmacsig.py         # HMAC signatures through the root-run authority
+│   ├── hmac_authority.py  # Helper that signs or checks with a key only root can read
+│   ├── agentenv.py        # Agent-environment detection for signing custody
+│   ├── ci_e2e.py          # e2e CI policy for Gitea/Forgejo, GitHub or Bitbucket
+│   ├── presets.py         # Built-in presets (fullstack, backend, cli, agentic, minimal, rust, go, bun)
+│   ├── evolver/           # Auto-Evolver dual-loop package
+│   │   ├── __init__.py
+│   │   ├── sensor.py      # OpportunitySensor
+│   │   ├── dag.py         # TaskDAG (graphlib.TopologicalSorter)
+│   │   ├── worktree.py    # WorktreeManager
+│   │   ├── ast_slicer.py  # ASTContextSlicer (<=60 lines)
+│   │   ├── convergence.py # TDD negative gate, monotonic error & anti-thrash
+│   │   ├── graph.py       # StateGraph FSM & gateway predicates
+│   │   ├── bipartite.py   # MakerSandbox & CheckerNode decoupling
+│   │   ├── dispatcher.py  # Automated PR dispatcher & policy enforcer
+│   │   ├── tickets.py     # Findings → tracker tickets, deduplicated
+│   │   ├── work.py        # Runs your maker agent on a ticket in a worktree
+│   │   ├── submit.py      # Independent check, then a real PR
+│   │   └── learn.py       # Recurring agent failures → proposed rules
+│   ├── eval/
+│   │   └── telemetry.py   # Controller telemetry RR(k), tau, delta_t
+│   └── templates/         # Bundled canonical templates (*.md, scripts)
+├── scripts/
+│   ├── jira.py            # Forwards old ./scripts/jira.py calls to homenet ticket
+│   └── slack.py           # Zero-dependency Slack Block Kit client
+├── tests/                 # Comprehensive unittest suite (100% pass floor)
+├── README.md              # Full documentation
+├── AGENTS.md              # Universal directory router (<120 lines)
+├── GEMINI.md              # Core engineering doctrine & security floors
+└── pyproject.toml         # Package metadata & homenet entrypoint</pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive 39-subcommand CLI router table -->
+      <div class="card" style="margin-top: 1.5rem;">
+        <div class="card-header">
+          <h3 class="card-title">39-Subcommand Argparse CLI Router</h3>
+          <input type="text" id="table-search-input" aria-label="Filter commands" placeholder="Filter commands (e.g. lock, audit, inject)..." style="padding: 0.4rem 0.8rem; background: var(--bg-inset); box-shadow: var(--neu-pressed-sm); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); color: var(--text-main); font-size: 0.8rem; outline: none;">
+        </div>
+
+        <div class="table-container">
+          <table class="spec-table" id="cli-table">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Subcommand</th>
+                <th>Subsystem Module</th>
+                <th>Functionality</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span style="color: var(--cyan);">Harness Lifecycle</span></td>
+                <td><span class="command-pill">inject (init)</span></td>
+                <td><code>harness.py</code></td>
+                <td>Inject overlay or vendored context harness with multi-tool parity.</td>
+                <td><button class="btn btn-copy" data-copy-text="homenet inject .">Copy</button></td>
+              </tr>
+              <tr>
+                <td><span style="color: var(--cyan);">Harness Lifecycle</span></td>
+                <td><span class="command-pill">clean</span></td>
+                <td><code>clean.py</code></td>
+                <td>Surgically unbinds pointers and symlinks; cleans .git/info/exclude.</td>
+                <td><button class="btn btn-copy" data-copy-text="homenet clean .">Copy</button></td>
+              </tr>
+              <tr>
+                <td><span style="color: var(--cyan);">Harness Lifecycle</span></td>
+                <td><span class="command-pill">wizard</span></td>
+                <td><code>harness.py</code></td>
+                <td>Interactive wizard for guided harness injection into a target directory.</td>
+                <td><button class="btn btn-copy" data-copy-text="homenet wizard">Copy</button></td>
+              </tr>
+              <tr>
+                <td><span style="color: var(--cyan);">Harness Lifecycle</span></td>
+                <td><span class="command-pill">sync</span></td>
+                <td><code>harness.py</code></td>
+                <td>Restores missing or drifted rules and skills from canonical templates.</td>
+                <td><button class="btn btn-copy" data-copy-text="homenet sync .">Copy</button></td>
+              </tr>
+              <tr>
+                <td><span style="color: var(--cyan);">Harness Lifecycle</span></td>
+                <td><span class="command-pill">diff</span></td>
+                <td><code>harness.py</code></td>
+                <td>Unified diff of target rules against canonical templates.</td>
+                <td><button class="btn btn-copy" data-copy-text="homenet diff .">Copy</button></td>
+              </tr>
+              <tr>
+                <td><span style="color: var(--cyan);">Harness Lifecycle</span></td>
+                <td><span class="command-pill">migrate</span></td>
+                <td><code>migrate.py</code></td>
+                <td>Moves a vendored harness into an overlay (stages removals, no commit).</td>
+                <td><button class="btn btn-copy" data-copy-text="homenet migrate .">Copy</button></td>
+              </tr>
+              <tr>
+                <td><span style="color: var(--cyan);">Harness Lifecycle</span></td>
+                <td><span class="command-pill">profile</span></td>
+                <td><code>cli.py</code></td>
+                <td>Generates or refreshes repo-profile.md agent priming context.</td>
+                <td><button class="btn btn-copy" data-copy-text="homenet profile .">Copy</button></td>
+              </tr>
+              <tr>
+                <td><span style="color: var(--cyan);">Doctrine Registry</span></td>
+                <td><span class="command-pill">list-rules</span></td>
+                <td><code>registry.py</code></td>
+                <td>Lists canonical doctrine rules in the registry.</td>
+                <td><button class="btn btn-copy" data-copy-text="homenet list-rules">Copy</button></td>
+              </tr>
+              <tr>
+                <td><span style="color: var(--cyan);">Doctrine Registry</span></td>
+                <td><span class="command-pill">list-skills</span></td>
+                <td><code>registry.py</code></td>
+                <td>Lists foundational skills in the registry.</td>
+                <td><button class="btn btn-copy" data-copy-text="homenet list-skills">Copy</button></td>
+              </tr>
+              <tr>
+                <td><span style="color: var(--cyan);">Doctrine Registry</span></td>
+                <td><span class="command-pill">list-presets</span></td>
+                <td><code>presets.py</code></td>
+                <td>Lists project presets.</td>
+                <td><button class="btn btn-copy" data-copy-text="homenet list-presets">Copy</button></td>
+              </tr>
+              <tr>
+                <td><span style="color: var(--emerald);">PromptOps</span></td>
+                <td><span class="command-pill">lock</span></td>
+                <td><code>lock.py</code></td>
+                <td>Generates content-addressable homenet.lock; signs with <code>--ssh-key</code> or <code>--hmac</code>.</td>
+                <td><button class="btn btn-copy" data-copy-text="homenet lock .">Copy</button></td>
+              </tr>
+              <tr>
+                <td><span style="color: var(--emerald);">PromptOps</span></td>
+                <td><span class="command-pill">verify</span></td>
+                <td><code>lock.py</code></td>
+                <td>Deterministic lock verification against the signers file or HMAC authority, and disk files.</td>
+                <td><button class="btn btn-copy" data-copy-text="homenet verify .">Copy</button></td>
+              </tr>
+              <tr>
+                <td><span style="color: var(--amber);">Git Verification</span></td>
+                <td><span class="command-pill">install-hooks</span></td>
+                <td><code>leakscan.py</code></td>
+                <td>Arms .git/hooks/pre-commit and pre-push verification gates.</td>
+                <td><button class="btn btn-copy" data-copy-text="homenet install-hooks .">Copy</button></td>
+              </tr>
+              <tr>
+                <td><span style="color: var(--amber);">Git Verification</span></td>
+                <td><span class="command-pill">leakscan</span></td>
+                <td><code>leakscan.py</code></td>
+                <td>Scans the staged diff for identity, local-path and harness leaks.</td>
+                <td><button class="btn btn-copy" data-copy-text="homenet leakscan .">Copy</button></td>
+              </tr>
+              <tr>
+                <td><span style="color: var(--amber);">Git Verification</span></td>
+                <td><span class="command-pill">precommit</span></td>
+                <td><code>cli.py</code></td>
+                <td>Runs all pre-commit checks (lock, leakscan, audit, tests).</td>
+                <td><button class="btn btn-copy" data-copy-text="homenet precommit .">Copy</button></td>
+              </tr>
+              <tr>
+                <td><span style="color: var(--amber);">Git Verification</span></td>
+                <td><span class="command-pill">prepush</span></td>
+                <td><code>cli.py</code></td>
+                <td>Runs all pre-push checks (lock, tests, audit). A push that changes only the backlog file runs no tests; a repository with a separate test gate names it.</td>
+                <td><button class="btn btn-copy" data-copy-text="homenet prepush .">Copy</button></td>
+              </tr>
+              <tr>
+                <td><span style="color: var(--amber);">Git Verification</span></td>
+                <td><span class="command-pill">audit</span></td>
+                <td><code>audit.py</code></td>
+                <td>21-point dual compliance audit (Conformity + Operations), and beside it a working score: how many parts were tried and seen to work. <code>--delivery</code> measures how often each delivery rule was followed in a period; <code>--usage</code> counts what each part did and names the parts that did nothing.</td>
+                <td><button class="btn btn-copy" data-copy-text="homenet audit . --require-tests">Copy</button></td>
+              </tr>
+              <tr>
+                <td><span style="color: var(--amber);">Git Verification</span></td>
+                <td><span class="command-pill">test</span></td>
+                <td><code>receipt.py</code></td>
+                <td>Runs tests and mints cryptographic test-receipt.json (24h TTL).</td>
+                <td><button class="btn btn-copy" data-copy-text="homenet test .">Copy</button></td>
+              </tr>
+              <tr>
+                <td><span style="color: var(--primary-light);">Operations</span></td>
+                <td><span class="command-pill">dashboard (ui, hud)</span></td>
+                <td><code>dashboard.py</code></td>
+                <td>Launches the local Command HUD on loopback (127.0.0.1): Needs you, Workspaces, Health and Reports.</td>
+                <td><button class="btn btn-copy" data-copy-text="homenet dashboard">Copy</button></td>
+              </tr>
+              <tr>
+                <td><span style="color: var(--primary-light);">Operations</span></td>
+                <td><span class="command-pill">fleet</span></td>
+                <td><code>fleet.py</code></td>
+                <td>Manages the multi-project fleet catalog (add, list, remove, audit, verify, resign), shows with <code>guard</code> where the tool guard is not in force and with <code>skills</code> which repositories lack the current skills, and sets the fleet mode: <code>drain</code> lets running work finish and starts none, <code>freeze</code> refuses every agent Bash and write call, <code>resume</code> is the SysOp&#39;s only.</td>
+                <td><button class="btn btn-copy" data-copy-text="homenet fleet list">Copy</button></td>
+              </tr>
+              <tr>
+                <td><span style="color: var(--primary-light);">Operations</span></td>
+                <td><span class="command-pill">ci</span></td>
+                <td><code>cli.py</code></td>
+                <td>Scaffolds Continuous Integration workflows.</td>
+                <td><button class="btn btn-copy" data-copy-text="homenet ci --help">Copy</button></td>
+              </tr>
+              <tr>
+                <td><span style="color: var(--primary-light);">Operations</span></td>
+                <td><span class="command-pill">slack</span></td>
+                <td><code>scripts/slack.py</code></td>
+                <td>Dispatches notifications and task completion receipts to Slack.</td>
+                <td><button class="btn btn-copy" data-copy-text="homenet slack --help">Copy</button></td>
+              </tr>
+              <tr>
+                <td><span style="color: var(--primary-light);">Operations</span></td>
+                <td><span class="command-pill">runtime</span></td>
+                <td><code>runtime.py</code></td>
+                <td>Stable homenet copy the git hooks run, pinned to origin/main (status, update, relink).</td>
+                <td><button class="btn btn-copy" data-copy-text="homenet runtime status">Copy</button></td>
+              </tr>
+              <tr>
+                <td><span style="color: var(--primary-light);">Operations</span></td>
+                <td><span class="command-pill">session-guard</span></td>
+                <td><code>sessionguard.py</code></td>
+                <td>Run by agent hooks: all four in Claude Code, <code>check</code> in the Codex CLI too, and <code>antigravity</code>, the same check, in Antigravity. <code>start</code> and <code>end</code> report what an agent session can reach and what it left behind, using glassbox when installed (never block). <code>check</code> is the tool guard: it refuses a Bash or file tool call that the signed guard rules, the fleet mode or the lane forbid, and names what to do instead. <code>prompt</code> records the SysOp&#39;s <code>approve</code> reply for the pull request commit that was shown.</td>
+                <td><button class="btn btn-copy" data-copy-text="homenet session-guard --help">Copy</button></td>
+              </tr>
+              <tr>
+                <td><span style="color: var(--primary-light);">Operations</span></td>
+                <td><span class="command-pill">refusals</span></td>
+                <td><code>ledger.py</code></td>
+                <td>Reports every tool guard refusal and what its session did next (door taken, retried, stopped); verifies the hash-chained ledger and, for the SysOp, seals it.</td>
+                <td><button class="btn btn-copy" data-copy-text="homenet refusals">Copy</button></td>
+              </tr>
+              <tr>
+                <td><span style="color: var(--primary-light);">Operations</span></td>
+                <td><span class="command-pill">status</span></td>
+                <td><code>fleetmode.py</code></td>
+                <td>The fleet in one view: mode, worktrees and refusal count, and whether anything changed since the last call.</td>
+                <td><button class="btn btn-copy" data-copy-text="homenet status">Copy</button></td>
+              </tr>
+              <tr>
+                <td><span style="color: var(--primary-light);">Operations</span></td>
+                <td><span class="command-pill">ruling</span></td>
+                <td><code>rulings.py</code></td>
+                <td>Decisions with their options, recommendation and reversal signal, kept as tracker tickets: <code>ask</code> the SysOp, <code>take</code> a reversible one alone, <code>answer</code> (SysOp only), <code>list</code>.</td>
+                <td><button class="btn btn-copy" data-copy-text="homenet ruling list">Copy</button></td>
+              </tr>
+              <tr>
+                <td><span style="color: var(--primary-light);">Operations</span></td>
+                <td><span class="command-pill">provisionals</span></td>
+                <td><code>provisionals.py</code></td>
+                <td>Lists temporary choices with the trigger that ends each one; the diff audit fails on a temporary-choice comment that none covers.</td>
+                <td><button class="btn btn-copy" data-copy-text="homenet provisionals">Copy</button></td>
+              </tr>
+              <tr>
+                <td><span style="color: var(--primary-light);">Operations</span></td>
+                <td><span class="command-pill">digest</span></td>
+                <td><code>digest.py</code></td>
+                <td>The SysOp digest since the last one sent: open rulings, fleet mode, merges, refusals and proof receipt gaps. <code>--send</code> posts to Slack at most once a day.</td>
+                <td><button class="btn btn-copy" data-copy-text="homenet digest">Copy</button></td>
+              </tr>
+              <tr>
+                <td><span style="color: var(--primary-light);">Verification</span></td>
+                <td><span class="command-pill">proof</span></td>
+                <td><code>proof.py</code></td>
+                <td>Runs the proof bound to each acceptance criterion of a ticket (proven, failed, unexercised, no proof) and archives the result as a receipt.</td>
+                <td><button class="btn btn-copy" data-copy-text="homenet proof --help">Copy</button></td>
+              </tr>
+              <tr>
+                <td><span style="color: var(--primary-light);">Verification</span></td>
+                <td><span class="command-pill">receipt</span></td>
+                <td><code>receipt.py</code></td>
+                <td>Lists, shows, exports, verifies, seals or adopts the archived test receipts kept for every tested commit.</td>
+                <td><button class="btn btn-copy" data-copy-text="homenet receipt list">Copy</button></td>
+              </tr>
+              <tr>
+                <td><span style="color: var(--primary-light);">Forge &amp; Tracker</span></td>
+                <td><span class="command-pill">pr</span></td>
+                <td><code>forge.py</code></td>
+                <td>Shows, opens or merges a pull request on the repo&#39;s forge: Gitea, GitHub or Bitbucket. <code>open</code> adds the tests that check each acceptance criterion; an agent&#39;s <code>merge</code> needs the SysOp&#39;s <code>approve</code> of the commit that was shown and never bypasses the forge&#39;s protection rules. After a merge the ticket&#39;s worktree and branch are removed, or kept with the reason. <code>review</code> prints the instructions for a second agent.</td>
+                <td><button class="btn btn-copy" data-copy-text="homenet pr --help">Copy</button></td>
+              </tr>
+              <tr>
+                <td><span style="color: var(--primary-light);">Forge &amp; Tracker</span></td>
+                <td><span class="command-pill">ticket</span></td>
+                <td><code>tracker.py</code></td>
+                <td>Creates, moves, comments on, views or lists tickets in the configured tracker: Jira, Redmine or Azure DevOps. In an agent session <code>create</code> needs each acceptance criterion marked as asked for by the SysOp or assumed by the agent. <code>create --start --repo</code> also makes a worktree and branch for the ticket.</td>
+                <td><button class="btn btn-copy" data-copy-text="homenet ticket list">Copy</button></td>
+              </tr>
+              <tr>
+                <td><span style="color: var(--primary-light);">Forge &amp; Tracker</span></td>
+                <td><span class="command-pill">features</span></td>
+                <td><code>features.py</code></td>
+                <td>Derives each feature_list.json entry&#39;s status from evidence: merged on the base branch and ticket Done.</td>
+                <td><button class="btn btn-copy" data-copy-text="homenet features">Copy</button></td>
+              </tr>
+              <tr>
+                <td><span style="color: var(--primary-light);">Operations</span></td>
+                <td><span class="command-pill">evolve</span></td>
+                <td><code>evolver/</code></td>
+                <td>Evolver loop: <code>--file-tickets</code> (findings → tracker tickets), <code>--work KEY</code> (your agent, gated by step-check), <code>--submit KEY</code> (independent checker → real PR), <code>--learn</code> (recurring failures → proposed rules).</td>
+                <td><button class="btn btn-copy" data-copy-text="homenet evolve">Copy</button></td>
+              </tr>
+              <tr>
+                <td><span style="color: var(--primary-light);">Operations</span></td>
+                <td><span class="command-pill">slice</span></td>
+                <td><code>evolver/ast_slicer.py</code></td>
+                <td>Extracts a &lt;=60-line 1-hop AST symbol and dependency slice.</td>
+                <td><button class="btn btn-copy" data-copy-text="homenet slice --help">Copy</button></td>
+              </tr>
+              <tr>
+                <td><span style="color: var(--primary-light);">Operations</span></td>
+                <td><span class="command-pill">step-check</span></td>
+                <td><code>evolver/convergence.py</code></td>
+                <td>Deterministic step-level TDD and anti-oscillation check.</td>
+                <td><button class="btn btn-copy" data-copy-text="homenet step-check --help">Copy</button></td>
+              </tr>
+              <tr>
+                <td><span style="color: var(--primary-light);">Operations</span></td>
+                <td><span class="command-pill">card (disclose)</span></td>
+                <td><code>card.py</code></td>
+                <td>Generates a 7-layer Harness Card disclosure.</td>
+                <td><button class="btn btn-copy" data-copy-text="homenet card .">Copy</button></td>
+              </tr>
+              <tr>
+                <td><span style="color: var(--primary-light);">Operations</span></td>
+                <td><span class="command-pill">telemetry</span></td>
+                <td><code>eval/telemetry.py</code></td>
+                <td>Computes controller reliability telemetry RR(k), tau and delta_t.</td>
+                <td><button class="btn btn-copy" data-copy-text="homenet telemetry --help">Copy</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Subsystem Build Prompt 1 -->
+      <div class="subsystem-prompt-card">
+        <div class="prompt-badge">Turnkey Subsystem Build Prompt 1</div>
+        <h4 style="margin-bottom: 0.5rem; color: var(--text-main);">Module Topology & CLI Router</h4>
+        <p style="font-size: 0.85rem; margin-bottom: 1rem;">Copy and supply this prompt to an AI to reconstruct the core CLI and foundation package.</p>
+        <div class="code-block">
+          <pre id="prompt-1-code" class="code-pre">Implement the complete CLI router and package structure for Homenet in Python 3 standard library (`homenet/cli.py`) with zero third-party dependencies.
+- Wire all 39 subcommands with robust argparse sub-parsers and help descriptions.
+- Implement `config.py` loading `~/.homenet/config.json`.
+- Implement `gitpaths.py` resolving repo root via `git rev-parse --show-toplevel`.
+- Implement `tracker.py` (Jira, Redmine, Azure DevOps) and `forge.py` (Gitea, GitHub, Bitbucket) using `urllib.request`; tickets carry a user story and Gherkin criteria, each labelled `[asked]` (by the SysOp) or `[assumed]` (by the agent) through `ticket create --source`, which an agent session requires.
+- Implement `scripts/slack.py` using Slack Block Kit json formatting.
+- Provide full unit tests in `tests/test_cli.py` verifying all routes, aliases, and exit codes.</pre>
+        </div>
+        <button class="btn btn-primary" data-copy-target="prompt-1-code" data-label="Subsystem Prompt 1 copied!">
+          Copy Subsystem Prompt 1
+        </button>
+      </div>
+    </section>
+
+    <!-- SECTION 2 -->
+    <section id="section-2" class="spec-section">
+      <div class="section-header">
+        <div>
+          <div class="section-tag">Section 2 · Context Discipline</div>
+          <h2 class="section-title">Multi-Tool Overlay Discovery & Context Routing</h2>
+          <p class="section-desc">Zero target repository pollution via workstation overlay isolation, with universal router vs doctrine decoupling under the &lt;120-line law.</p>
+        </div>
+      </div>
+
+      <div class="spec-grid">
+        <div class="card">
+          <h3 class="card-title">Workstation Drawer Isolation</h3>
+          <p style="font-size: 0.9rem; margin-top: 0.5rem;">The harness files live on the developer's workstation, outside the repository. The signing key is not among them: it is on a security key, or on the workstation behind a passphrase or readable only by root.</p>
+          <div class="code-block">
+            <pre class="code-pre">repo-id = &lt;repo_name&gt; + "_" + sha256(&lt;canonical_path&gt;)[:8]
+Drawer: ~/.homenet/overlays/&lt;repo-id&gt;/</pre>
+          </div>
+          <p style="font-size: 0.85rem; color: var(--emerald);">✓ Target repository tracks pure product code only.<br>✓ Running <code>git status --porcelain</code> is 100% empty (<code>""</code>).</p>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">The &lt;120-Line Law</h3>
+          <p style="font-size: 0.9rem; margin-top: 0.5rem;">Input length alone degraded LLM performance by 13.9%–85% even with perfect retrieval (Du et al., arXiv:2510.05381). Homenet strictly partitions discovery:</p>
+          <ul style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem; padding-left: 1.25rem;">
+            <li><strong>AGENTS.md:</strong> Universal Directory Router bounded strictly to &lt;120 lines.</li>
+            <li><strong>GEMINI.md:</strong> Core Engineering Doctrine (Karpathy tenets, PathTrust, ApiAuth, 100% test floor).</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">Multi-Tool Adapters</h3>
+          <p style="font-size: 0.9rem; margin-top: 0.5rem;">Homenet puts a pointer to the same instructions where each agent looks for them:</p>
+          <ul style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem; padding-left: 1.25rem;">
+            <li><strong>Claude Code:</strong> <code>CLAUDE.local.md</code>, and skills in <code>.claude/skills/</code>.</li>
+            <li><strong>Codex:</strong> <code>AGENTS.md</code>, and skills in <code>.agents/skills/</code>.</li>
+            <li><strong>Antigravity:</strong> <code>AGENTS.md</code> and <code>~/.gemini/GEMINI.md</code>, with rules and skills in <code>.agents/</code>.</li>
+            <li><strong>Other agents that read <code>AGENTS.md</code>:</strong> the same pointer, not tested.</li>
+          </ul>
+        </div>
+
+        <div class="card" style="grid-column: 1 / -1;">
+          <h3 class="card-title">What Works in Each Agent</h3>
+          <p style="font-size: 0.85rem;">From running the same job in each agent on macOS on 25 December 2026, unattended, in scratch repositories.</p>
+          <div class="table-container">
+            <table class="spec-table" id="agent-support-table">
+                <thead><tr><th>Part</th><th>Claude Code 2.1.358</th><th>Codex 0.174.0, hook reviewed</th><th>Antigravity CLI 1.6.4</th></tr></thead>
+                <tbody>
+                  <tr><td>Instructions at the start</td><td>after you accept a question</td><td>does not work</td><td>does not work</td></tr>
+                  <tr><td>Instructions when asked</td><td>works</td><td>works</td><td>works</td></tr>
+                  <tr><td>Skills</td><td>works</td><td>works</td><td>sometimes</td></tr>
+                  <tr><td><code>homenet</code> commands</td><td>work</td><td>work, without network</td><td>do not work</td></tr>
+                  <tr><td>Guard on commands</td><td>works</td><td>works</td><td>works</td></tr>
+                  <tr><td>Guard on file writes</td><td>works</td><td>works</td><td>works</td></tr>
+                  <tr><td>Freeze</td><td>works</td><td>works</td><td>works</td></tr>
+                  <tr><td><code>approve</code> in chat</td><td>works</td><td>does not work</td><td>does not work</td></tr>
+                  <tr><td>Session recognised as an agent's</td><td>works</td><td>works</td><td>works</td></tr>
+                </tbody>
+            </table>
+          </div>
+          <ul style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem; padding-left: 1.25rem;">
+            <li><strong>Instructions:</strong> Claude Code asks once per project before it loads them, and an unattended run goes on without them. Codex and Antigravity see where the instructions are, and read them when the job asks for something in them.</li>
+            <li><strong>Skills in Antigravity:</strong> found in 3 of 6 runs of the same job.</li>
+            <li><strong>Commands:</strong> Codex&#39;s default sandbox has no network, so commands that reach the tracker or the forge fail there. Antigravity&#39;s shell may not read homenet&#39;s source outside the project.</li>
+            <li><strong>Codex</strong> runs the guard and the freeze only after the SysOp has trusted homenet&#39;s hook with <code>/hooks</code>, and again whenever homenet says the hook changed. Until then it runs without them.</li>
+            <li><strong>Approval</strong> from Codex or Antigravity is a comment on the pull request.</li>
+            <li><strong>Not tested:</strong> VS Code extensions (Copilot, Cline, Roo, Continue), Cursor, Windsurf, the Antigravity app, Gemini CLI, connected (MCP) tools in each agent, and any agent on a local model.</li>
+          </ul>
+          <p style="font-size: 0.85rem;">The git hooks do not depend on the agent: the lock check, the leak scan and the tests on push run for whoever commits or pushes.</p>
+        </div>
+      </div>
+
+      <!-- Subsystem Build Prompt 2 -->
+      <div class="subsystem-prompt-card">
+        <div class="prompt-badge">Turnkey Subsystem Build Prompt 2</div>
+        <h4 style="margin-bottom: 0.5rem; color: var(--text-main);">Multi-Tool Overlay Mode & Routing</h4>
+        <div class="code-block">
+          <pre id="prompt-2-code" class="code-pre">Build the Homenet Multi-Tool Overlay Engine (`homenet/overlay.py`, `homenet/harness.py`, `homenet/clean.py`).
+- Implement `repo_id()` computing `&lt;name&gt;_&lt;sha256(path)[:8]&gt;`.
+- Implement `inject()` in overlay mode: write untracked `AGENTS.md` and `CLAUDE.local.md` pointers with format `@&lt;overlay&gt;/AGENTS.md`, symlink `.agents/rules` and `.agents/skills`, and append to `.git/info/exclude`.
+- Ensure existing tracked files are preserved.
+- Implement `clean()`: remove created pointers and unbind exclude lines cleanly.
+- Enforce line budget test: `AGENTS.md` must be &lt;= 120 lines.</pre>
+        </div>
+        <button class="btn btn-primary" data-copy-target="prompt-2-code" data-label="Subsystem Prompt 2 copied!">
+          Copy Subsystem Prompt 2
+        </button>
+      </div>
+    </section>
+
+    <!-- SECTION 3 -->
+    <section id="section-3" class="spec-section">
+      <div class="section-header">
+        <div>
+          <div class="section-tag">Section 3 · Verification Floor</div>
+          <h2 class="section-title">Deterministic Git Dual-Hook Verification Pipeline</h2>
+          <p class="section-desc">Automated, fail-closed pre-commit and pre-push gateways enforcing lockfile integrity, symlink containment, doctrine conformity, and 24h test freshness.</p>
+        </div>
+      </div>
+
+      <div class="spec-grid">
+        <div class="card">
+          <h3 class="card-title">1. Lock Verification</h3>
+          <p style="font-size: 0.85rem;">Validates <code>homenet.lock</code> manifest digest and signature: SSH against the signers file, or HMAC through the root-owned authority.</p>
+        </div>
+        <div class="card">
+          <h3 class="card-title">2. Staged Index & Leakscan</h3>
+          <p style="font-size: 0.85rem;">Inspects <code>git ls-files --stage -z</code>. Blocks mode <code>120000</code> symlinks pointing outside repo and secret patterns (<code>.env</code>, <code>id_rsa</code>).</p>
+        </div>
+        <div class="card">
+          <h3 class="card-title">3. 21-Point Doctrine Audit</h3>
+          <p style="font-size: 0.85rem;">Enforces root doctrine presence, Karpathy tenets, context budgets, and machine-readable backlog. PASS needs &gt;= 80%; the hook blocks only on FAIL (&lt; 50%).</p>
+        </div>
+        <div class="card">
+          <h3 class="card-title">4. Verification Test Floor</h3>
+          <p style="font-size: 0.85rem;">Executes test suite with 100% pass floor. Mints cryptographic <code>test-receipt.json</code> with 24-hour TTL (86,400s).</p>
+        </div>
+      </div>
+
+      <!-- Subsystem Build Prompt 3 -->
+      <div class="subsystem-prompt-card">
+        <div class="prompt-badge">Turnkey Subsystem Build Prompt 3</div>
+        <h4 style="margin-bottom: 0.5rem; color: var(--text-main);">Git Dual-Hook Verification Pipeline</h4>
+        <div class="code-block">
+          <pre id="prompt-3-code" class="code-pre">Implement the Git dual-hook verification gateway (`homenet/leakscan.py`, `homenet/receipt.py`, `homenet/audit.py`).
+- Implement `install_hooks()` writing pre-commit and pre-push executable hooks.
+- Implement staged index scan using `git ls-files --stage -z` to catch mode 120000 symlink breakouts and secret leaks.
+- Implement `test-receipt.json` generator binding test results, duration, and timestamp to the exact commit SHA.
+- Implement TTL evaluation rejecting test receipts older than 24 hours (86,400s).
+- Write unit tests in `tests/test_leakscan.py` and `tests/test_receipt.py` simulating failures and verifying non-zero exit codes.</pre>
+        </div>
+        <button class="btn btn-primary" data-copy-target="prompt-3-code" data-label="Subsystem Prompt 3 copied!">
+          Copy Subsystem Prompt 3
+        </button>
+      </div>
+    </section>
+
+    <!-- SECTION 4 -->
+    <section id="section-4" class="spec-section">
+      <div class="section-header">
+        <div>
+          <div class="section-tag">Section 4 · Cryptography</div>
+          <h2 class="section-title">PromptOps Lockfile Engine & Lock Signing</h2>
+          <p class="section-desc">Content-addressable doctrine sealing, canonical JSON byte serialization, and a signer held outside the working account.</p>
+        </div>
+      </div>
+
+      <div class="spec-grid">
+        <div class="card">
+          <h3 class="card-title">Mathematical Invariants</h3>
+          <div class="code-block">
+            <pre class="code-pre"># 1. Manifest Digest Formula:
+manifest_content = "".join(f"{p}:{e['sha256']}\n" for p, e in sorted(manifest.items()))
+manifest_digest = "sha256:" + sha256(manifest_content.encode('utf-8')).hexdigest()
+
+# 2. Canonical Document Serialization:
+canonical_bytes = json.dumps(
+    {k: v for k, v in doc.items() if k != "signature"},
+    sort_keys=True,
+    separators=(",", ":"),
+    ensure_ascii=True
+).encode("utf-8")
+
+# 3. Signature, one of two:
+# SSH:  "sshsig:" + base64(ssh-keygen -Y sign -n homenet-lock) over canonical_bytes
+# HMAC: "hmac-sha256:" + hmac.new(root_key, b"homenet-lock\0" + canonical_bytes, sha256).hexdigest()</pre>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">Signer Outside the Working Account</h3>
+          <p style="font-size: 0.85rem; margin-top: 0.5rem;">To prevent agents from modifying doctrine and signing their own changes, the SysOp chooses one of two signers:</p>
+          <ul style="font-size: 0.82rem; color: var(--text-muted); margin-top: 0.5rem; padding-left: 1.25rem;">
+            <li>SSH signature: the private key is on a FIDO2 security key such as a YubiKey, which needs a touch for every signature, or behind a passphrase. It is checked with a public key in root-owned <code>/etc/homenet/lock_signers</code>.</li>
+            <li>HMAC authority: the key <code>/etc/homenet/hmac/lock.key</code> is readable only by root. Signing goes through <code>sudo</code> with a password; checking goes through a helper that answers only valid or not.</li>
+            <li>An agent session is refused when it tries to sign with either.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Subsystem Build Prompt 4 -->
+      <div class="subsystem-prompt-card">
+        <div class="prompt-badge">Turnkey Subsystem Build Prompt 4</div>
+        <h4 style="margin-bottom: 0.5rem; color: var(--text-main);">PromptOps Lockfile & Lock Signing</h4>
+        <div class="code-block">
+          <pre id="prompt-4-code" class="code-pre">Implement the PromptOps Lockfile Engine in `homenet/lock.py`, with SSH signatures in `homenet/sshsig.py` and the HMAC authority in `homenet/hmacsig.py` and `homenet/hmac_authority.py`.
+- Implement `compute_manifest_digest()` using sorted alphabetical concatenation.
+- Implement canonical JSON serialization with zero whitespace separators `(',', ':')`.
+- Implement SSH signatures through `ssh-keygen -Y sign` and `-Y verify` with the namespace `homenet-lock`, checked against a root-owned signers file.
+- Implement the HMAC authority: a root-owned helper and key under `/etc/homenet/hmac`, signing through `sudo -k`, verifying through `sudo -n` with a rule for the exact verify command.
+- Refuse to sign inside an agent session; accept a signature scheme only while its root-owned anchor exists.
+- Implement `verify()` supporting all 7 states (`MATCH`, `DRIFT`, `MISSING_LOCK`, `CORRUPTED`, `SIGNATURE_MISMATCH`, `UNSIGNED`, `KEY_MISSING`).
+- Include comprehensive tests in `tests/test_lock.py`.</pre>
+        </div>
+        <button class="btn btn-primary" data-copy-target="prompt-4-code" data-label="Subsystem Prompt 4 copied!">
+          Copy Subsystem Prompt 4
+        </button>
+      </div>
+    </section>
+
+    <!-- SECTION 5 -->
+    <section id="section-5" class="spec-section">
+      <div class="section-header">
+        <div>
+          <div class="section-tag">Section 5 · Autonomic Evolution</div>
+          <h2 class="section-title">Auto-Evolver Dual-Loop & StateGraph FSM</h2>
+          <p class="section-desc">Evolver loop and its gates: step-check (no regressions, no oscillation), an independent checker (tests, no new audit gaps, no leaks) and PRs only the human SysOp merges. Status: it has completed one full run (finding → ticket → agent fix → checked PR → human merge), in a sandbox repository on 12 November 2026, with real Jira, Gitea and a real agent. The fix added a missing skills folder. Rule learning has been tried in one live test, in which three agent runs were made to fail the same way; it opened a rules PR, which was closed after the test. It has not yet learned a rule from ordinary work.</p>
+        </div>
+      </div>
+
+      <!-- Interactive FSM Simulator -->
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">StateGraph FSM Interactive Simulator</h3>
+          <span style="font-size: 0.75rem; color: var(--text-dim);">Click nodes to inspect gate predicates</span>
+        </div>
+        <div class="fsm-simulator">
+          <div class="fsm-nodes">
+            <button class="fsm-node active" data-state="IDLE">IDLE</button>
+            <button class="fsm-node" data-state="GROUNDED">GROUNDED</button>
+            <button class="fsm-node" data-state="BRANCHED">BRANCHED</button>
+            <button class="fsm-node" data-state="PATCHED">PATCHED</button>
+            <button class="fsm-node" data-state="VERIFIED">VERIFIED</button>
+            <button class="fsm-node" data-state="PR_SUBMITTED">PR_SUBMITTED</button>
+            <button class="fsm-node rollback" data-state="ROLLBACK">ROLLBACK</button>
+          </div>
+          <div id="fsm-state-details" class="fsm-details">
+            <div style="font-weight: 700; color: var(--text-main); margin-bottom: 0.35rem;">
+              State: <span style="color: var(--primary-light); font-family: var(--font-mono);">IDLE</span>
+            </div>
+            <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.25rem;">
+              <strong style="color: var(--cyan);">Gate Predicate:</strong> Standby state.
+            </div>
+            <div style="font-size: 0.82rem; color: var(--text-dim);">
+              <strong style="color: var(--emerald);">Operational Contract:</strong> Trigger: Candidate work item or opportunity identified by OpportunitySensor or TaskDAG.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subsystem Build Prompt 5 -->
+      <div class="subsystem-prompt-card">
+        <div class="prompt-badge">Turnkey Subsystem Build Prompt 5</div>
+        <h4 style="margin-bottom: 0.5rem; color: var(--text-main);">Auto-Evolver Dual-Loop & FSM</h4>
+        <div class="code-block">
+          <pre id="prompt-5-code" class="code-pre">Implement the Auto-Evolver dual-loop self-improvement package in `homenet/evolver/`.
+- Implement `TaskDAG` in `dag.py` using `graphlib.TopologicalSorter` to parse task dependencies.
+- Implement `ASTContextSlicer` in `ast_slicer.py` using standard `ast` to extract &lt;=60 line focused context slices.
+- Implement the Negative Gate in `convergence.py` ensuring candidate tests fail on unmodified code.
+- Implement `StateGraph` in `graph.py` with 7 explicit states and rigid predicate guards.
+- Implement `bipartite.py` stripping credentials in MakerSandbox and independently verifying tests in CheckerNode.
+- Write unit tests in `tests/test_evolver.py` verifying state transitions, rollbacks, and anti-thrashing.</pre>
+        </div>
+        <button class="btn btn-primary" data-copy-target="prompt-5-code" data-label="Subsystem Prompt 5 copied!">
+          Copy Subsystem Prompt 5
+        </button>
+      </div>
+    </section>
+
+    <!-- SECTION 6 -->
+    <section id="section-6" class="spec-section">
+      <div class="section-header">
+        <div>
+          <div class="section-tag">Section 6 · Telemetry & HUD</div>
+          <h2 class="section-title">Live Fleet Command HUD (homenet/dashboard.py)</h2>
+          <p class="section-desc">Zero-dependency, single-file Python HTTP daemon implementing an interactive real-time control console bound strictly to loopback (127.0.0.1).</p>
+        </div>
+      </div>
+
+
+      <div class="spec-grid">
+        <div class="card" style="grid-column: 1 / -1;">
+          <h3 class="card-title">Three Tabs, One Page</h3>
+          <div class="table-container">
+            <table class="spec-table">
+              <thead><tr><th>Tab</th><th>Shows</th><th>Read from</th></tr></thead>
+              <tbody>
+                <tr><td><span class="command-pill">#needs</span></td><td>What waits for you: pull requests to approve, open questions, failed jobs and backups, and work with no second copy. It asks the forges and the tracker, and names any source it could not read.</td><td><code>GET /api/needs</code></td></tr>
+                <tr><td><span class="command-pill">#workspaces</span></td><td>Every enrolled repository, with audit, lock, test, leak scan and hook actions.</td><td><code>GET /api/fleet</code></td></tr>
+                <tr><td><span class="command-pill">#health</span></td><td>Compliance score, checks passed, lock state and last audit of each repository.</td><td><code>GET /api/fleet</code></td></tr>
+                <tr><td><span class="command-pill">#reports/repositories</span></td><td>Every git folder in your projects folder, and saved GitHub repositories: where each lives, public or private, uncommitted and unpushed work, and saved GitHub traffic. It never calls GitHub.</td><td><code>GET /api/repos</code></td></tr>
+                <tr><td><span class="command-pill">#reports/jobs</span></td><td>Scheduled jobs (macOS launch agents) with schedule, last result, runs and the end of their logs. Nothing is started, stopped or changed.</td><td><code>GET /api/jobs</code>, <code>GET /api/jobs/log</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="font-size: 0.85rem;">Tabs are links, so refresh and the back button keep them; keys 1 to 3 open them. The Health, Repositories and Jobs tables sort from their headings.</p>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">ApiAuth Network Pinning & LaunchToken</h3>
+          <p style="font-size: 0.85rem; margin-top: 0.5rem;">Binds strictly to <code>127.0.0.1</code>. Validates <code>Host</code> against loopback; external hosts return HTTP 403. Gated by <code>secrets.token_urlsafe(32)</code> with constant-time verification (<code>hmac.compare_digest</code>).</p>
+          <div style="margin-top: 1rem; padding: 0.75rem; background: var(--bg-inset); box-shadow: var(--neu-pressed-sm); border-radius: var(--radius-sm); border: 1px solid var(--border-subtle);">
+            <div style="font-size: 0.75rem; color: var(--cyan); margin-bottom: 0.35rem; font-weight: 600;">Simulated Fleet Poll Feed (GET /api/fleet, every 10 s):</div>
+            <div id="sse-live-feed" style="min-height: 80px;">
+              <div style="font-size: 0.78rem; font-family: var(--font-mono); color: var(--emerald);">> EVENT [audit]: Repository score=100% (21/21 invariants passed)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">Interactive REST Actions (/api/run/&lt;project&gt;)</h3>
+          <p style="font-size: 0.85rem; margin-top: 0.5rem;">Every POST needs the launch token in a header (<code>X-Homenet-Token</code> or <code>Authorization: Bearer</code>); <code>?token=</code> alone is refused with 403. One-click whitelisted actions:</p>
+          <div class="code-block">
+            <pre class="code-pre">POST /api/run/&lt;project&gt;
+Headers: {"X-Homenet-Token": "&lt;TOKEN&gt;"}
+Payload: {"action": "audit" | "verify" | "precommit" | "test"}</pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subsystem Build Prompt 6 -->
+      <div class="subsystem-prompt-card">
+        <div class="prompt-badge">Turnkey Subsystem Build Prompt 6</div>
+        <h4 style="margin-bottom: 0.5rem; color: var(--text-main);">Live Fleet Command HUD</h4>
+        <div class="code-block">
+          <pre id="prompt-6-code" class="code-pre">Implement the Live Fleet Command HUD in `homenet/dashboard.py` using Python's `http.server.ThreadingHTTPServer`.
+- Bind strictly to `127.0.0.1` and validate Host headers against loopback addresses.
+- Implement LaunchToken security using `secrets.token_urlsafe(32)` and `hmac.compare_digest`.
+- Implement `GET /api/fleet` (fleet status JSON, polled by the frontend every 10 seconds) and `GET /api/health`.
+- Implement the read-only reports `GET /api/repos`, `GET /api/jobs` and `GET /api/jobs/log`, shown in a Reports tab beside Workspaces and Health. Implement `GET /api/needs`: open pull requests, open rulings, failed or late jobs and repositories with no second copy, in a first tab, naming every source that could not be read.
+- Implement `POST /api/run/<project>` executing only the whitelisted actions `audit`, `verify`, `precommit`, or `test`.
+- Embed a self-contained, responsive, dark-mode HTML/CSS/JS frontend with live status rings and control buttons.
+- Write comprehensive tests in `tests/test_dashboard.py` covering port binding, token auth, 403 rejection, and the action whitelist.</pre>
+        </div>
+        <button class="btn btn-primary" data-copy-target="prompt-6-code" data-label="Subsystem Prompt 6 copied!">
+          Copy Subsystem Prompt 6
+        </button>
+      </div>
+    </section>
+
+    <!-- SECTION: ENFORCED CONTROLS -->
+    <section id="section-controls" class="spec-section">
+      <div class="section-header">
+        <div>
+          <div class="section-tag">Section 7 · Enforced Controls</div>
+          <h2 class="section-title">Tool Guard, Refusal Ledger, Fleet Mode &amp; Merge Approval</h2>
+          <p class="section-desc">Rules checked in code before each tool call, not left to the model to remember. The signed lock pins them and every refusal is recorded. They stop the forms they name; they are not a sandbox.</p>
+        </div>
+      </div>
+
+      <div class="spec-grid">
+        <div class="card">
+          <h3 class="card-title">Tool Guard</h3>
+          <p style="font-size: 0.85rem;">Claude Code runs <code>homenet session-guard check</code> before each Bash, Read, Edit, Write, MultiEdit and NotebookEdit call, and before every call to a connected (MCP) tool. The Codex CLI runs it before each shell command, patch and connected tool, once the SysOp has trusted the hook with <code>/hooks</code>. Antigravity runs it before every tool call; a failed hook would let the call run there, so homenet answers every failure with a refusal. A command line is split into the commands it runs. A call that a rule in <code>.agents/guard-rules.json</code> matches is refused with the rule, its reason and its door: what to do instead. The default rules refuse a merge or push to the default branch, a force push, a tag push, publishing, a site deploy, a <code>git add</code> of everything or of a whole folder, a change of repository visibility, and an edit of the rules, the lock, the config, the fleet mode or the hook files that install the guard, a change of Codex&#39;s record of trust or a start of Codex around it, and a command that skips or removes the git hooks. Two hold for connected tools: a merge, auto-merge or change on the default branch, and a release, deploy or public repository. Four more protect the workstation: a recursive delete of the root, a system directory or a home directory, a disk tool aimed at a device, a history rewrite, and a download run by a shell. They name specific forms and are not a sandbox.</p>
+        </div>
+        <div class="card">
+          <h3 class="card-title">Rules Pinned by the Lock</h3>
+          <p style="font-size: 0.85rem;"><code>homenet.lock</code> pins the rules file, so changing a rule needs the SysOp&#39;s signature. The guard fails closed: when the lock no longer verifies, or the rules cannot be read, every Bash and file-writing call is refused until the SysOp fixes and signs the harness. Reads still run. A call the rules do not finish on within 10 seconds is refused too. <code>homenet fleet guard</code> reports every enrolled repository where the guard is not in force; with the SysOp&#39;s key it installs the current default rules and signs them.</p>
+        </div>
+        <div class="card">
+          <h3 class="card-title">Refusal Ledger</h3>
+          <p style="font-size: 0.85rem;">Each refusal, and up to three calls its session makes next, is appended to <code>~/.homenet/guard/ledger.jsonl</code>. Every line carries the hash of the line before it. <code>homenet refusals</code> reports each outcome (door taken, retried, stopped), finds a line that no longer links to the one before it, and lets the SysOp seal the ledger with a signature. The links alone do not show a change to the newest line or a ledger rewritten whole; the seal does, for the lines it covers.</p>
+        </div>
+        <div class="card">
+          <h3 class="card-title">Fleet Drain &amp; Freeze</h3>
+          <p style="font-size: 0.85rem;"><code>homenet fleet drain</code> lets running lanes finish and refuses new work: a new worktree or branch, a new or started ticket, a merge, <code>evolve</code>. <code>homenet fleet freeze</code> refuses every agent Bash, file-writing and connected tool call. Only the SysOp can <code>resume</code>. A lane can also be held to its own files with <code>HOMENET_LANE_PATHS</code>.</p>
+        </div>
+        <div class="card">
+          <h3 class="card-title">Merge Approval</h3>
+          <p style="font-size: 0.85rem;"><code>homenet pr open</code> and <code>pr status</code> record the commit they show. When the SysOp replies <code>approve</code> or <code>approved</code> in Claude Code, a hook ties the reply to that commit, and <code>homenet pr merge</code> in an agent session merges it and nothing pushed later. A pull request with a failed check is refused and the check is named. The forge&#39;s protection rules still decide. With <code>sysop_logins</code> set, the approval is instead an <code>approve</code> comment on the pull request by one of those logins, and is refused while homenet acts as one of them. The record is a file the agent&#39;s own account can write: it catches a late push or a missing approval, not a forged one.</p>
+        </div>
+        <div class="card">
+          <h3 class="card-title">A Worktree per Ticket</h3>
+          <p style="font-size: 0.85rem;"><code>homenet ticket create --start --repo</code> makes the ticket, a branch from a fresh <code>origin/main</code> and a worktree beside the main checkout, so agents working at once do not share files. <code>homenet pr merge</code> removes the worktree and branch, and keeps them with a reason when something in them would be lost.</p>
+        </div>
+        <div class="card">
+          <h3 class="card-title">Each Repository&#39;s Own Instructions</h3>
+          <p style="font-size: 0.85rem;">The first change an agent makes in another repository is held until it has been given that repository&#39;s <code>AGENTS.md</code>. The text is given again when the file changes.</p>
+        </div>
+        <div class="card">
+          <h3 class="card-title">Skills Across the Fleet</h3>
+          <p style="font-size: 0.85rem;"><code>homenet fleet skills</code> reports which repositories lack the current skills or have them where an agent would not find them. With the SysOp&#39;s key it writes, signs and links them for Claude Code, Codex and Antigravity. A shared skill that a repository changed itself is left alone.</p>
+        </div>
+        <div class="card">
+          <h3 class="card-title">What Each Part Did</h3>
+          <p style="font-size: 0.85rem;"><code>homenet audit --usage</code> counts what each part did in a period, across all repositories: instructions handed over, skills loaded, pushes that ran tests, refusals, evolver runs and skipped hooks. Parts that did nothing are named. A record that cannot be read shows as <code>unknown</code>, not 0.</p>
+        </div>
+        <div class="card">
+          <h3 class="card-title">Second Agent Review</h3>
+          <p style="font-size: 0.85rem;"><code>homenet pr review</code> prints instructions for an agent that did not write the change. Its findings, and whether each was fixed or left with a reason, are shown in the pull request; without a review the pull request says so. The review advises. It neither approves nor blocks a merge.</p>
+        </div>
+        <div class="card">
+          <h3 class="card-title">Proof per Criterion</h3>
+          <p style="font-size: 0.85rem;"><code>homenet pr open</code> adds to the pull request the tests that check each acceptance criterion. <code>homenet proof</code> runs the proof bound to each criterion and archives the result as a receipt. <code>homenet audit --delivery</code> reports rule compliance for any period from git history, the backlog, the receipts and the refusal ledger.</p>
+        </div>
+        <div class="card">
+          <h3 class="card-title">Rulings &amp; Provisionals</h3>
+          <p style="font-size: 0.85rem;">A decision that is the SysOp&#39;s goes to <code>homenet ruling ask</code>: options, a recommendation, the reason and the signal that would reverse it, kept as a tracker ticket. A temporary choice is recorded in <code>provisionals.json</code> with the trigger that ends it. <code>homenet digest</code> puts open rulings first.</p>
+        </div>
+        <div class="card">
+          <h3 class="card-title">The SysOp&#39;s Own Terminal Only</h3>
+          <p style="font-size: 0.85rem;">Signing the lock, resuming the fleet, answering a ruling and sealing the ledger are refused inside an agent session. With the signing key on a FIDO2 device such as a YubiKey, each signature also needs a touch on the device.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7 -->
+    <section id="section-7" class="spec-section">
+      <div class="section-header">
+        <div>
+          <div class="section-tag">Section 8 · Documentation</div>
+          <h2 class="section-title">The Canonical Repository README.md</h2>
+          <p class="section-desc">Production-grade documentation to be placed in the root of the reconstructed repository.</p>
+        </div>
+        <button class="btn btn-copy" data-copy-target="canonical-readme-code" data-label="Canonical README.md copied!">
+          Copy Full README.md
+        </button>
+      </div>
+
+      <div class="card">
+        <div class="code-block" style="max-height: 400px; overflow-y: auto;">
+          <pre id="canonical-readme-code" class="code-pre"># Homenet 🌐
+
+> **Agent Context Harness & Operating Doctrine Injection Engine for the Human SysOp**  
+> Architecture: Zero-Dependency Python 3 Standard Library + CLI + PromptOps Lockfile Engine
+
+Homenet provides immutable, content-addressable context harnesses and operating doctrine for autonomous coding agents. It is tested in Claude Code, the Codex CLI and the Antigravity CLI; other agents that read `AGENTS.md` get the same pointer, not tested. A signed lockfile makes doctrine drift detectable, a short router keeps agent context small (input length alone hurts performance, arXiv:2510.05381), overlay mode keeps harness files out of the target repository, and git hooks enforce test and audit floors for a human SysOp running several agents.
+
+---
+
+## ⚡ Quick Start
+
+### 1. Installation (Zero Dependencies)
+Homenet requires Python 3.9+ and zero external third-party packages:
+```bash
+git clone &lt;your-homenet-remote&gt; homenet
+cd homenet
+pip install -e .
+```
+
+### 2. Choose a Lock Signer
+```bash
+# SSH key on a FIDO2 device such as a YubiKey, its public key listed in /etc/homenet/lock_signers
+homenet lock . --ssh-key ~/.ssh/homenet-signing
+# or a root-owned HMAC key: print the install commands, run them, then sign through sudo
+homenet lock --hmac-setup
+homenet lock . --hmac
+```
+
+### 3. Inject Context Harness into Any Target Repository
+```bash
+cd /path/to/my-application
+
+# Overlay Mode (Default): Zero repo pollution; git status remains 100% clean
+homenet inject .
+
+# Arms git pre-commit and pre-push verification hooks
+homenet install-hooks .
+
+# Verify self-compliance against 21 doctrine invariants
+homenet audit . --require-tests
+```
+
+### 4. Launch Live Fleet Command HUD
+```bash
+# Starts local live fleet web dashboard bound strictly to loopback (127.0.0.1)
+homenet dashboard
+```
+
+---
+
+## 🛡️ Core Operating Tenets & Security Floors
+
+1. **PathTrust Canonical Containment:** The rule for code written under homenet: resolve the real path of a file and its parents before using it, and refuse NUL bytes and secret names (`.env*`, `.git*`, `id_rsa*`, `.key`, `.pem`, `.secrets*`). In homenet itself the commit hook refuses secret files and links that leave the repository, and the dashboard keeps the harness file it shows or restores inside the harness folder.
+2. **ApiAuth Network Pinning:** Local daemons bind strictly to loopback (`127.0.0.1`). External Host headers and sandboxed iframe `null` origins are rejected with HTTP 403. Authentication uses constant-time token verification (`hmac.compare_digest`).
+3. **The Karpathy Tenets:** 
+   * *Think Before Coding:* State assumptions explicitly; surface architectural trade-offs.
+   * *Simplicity First:* Minimum code that solves the problem. Rule of 50: if 200 lines could be 50, rewrite it.
+   * *Surgical Changes:* Touch only what you must. Never reformat adjacent code or refactor working systems.
+4. **Falsifiability & 100% Pass Rate Floor:** Zero tautological tests (testing mocks against mocks). Zero fake initial counters. Suites must pass cleanly before any task is marked complete:
+   ```bash
+   python3 -m unittest discover tests
+   ```
+5. **The Ticket-First & Dual-Approval Mandate:** Zero unlogged work; tickets live in Jira, Redmine or Azure DevOps. Merging to `main` strictly requires Automated Agent Review (100% floor, with a second agent's findings shown in the PR) + Human Operator Review, given only as the reply `approve` or `approved`.
+
+---
+
+## 💻 CLI Subcommand Reference (39 Commands)
+
+| Category | Commands | Description |
+| :--- | :--- | :--- |
+| **Harness Lifecycle** | `inject` (or `init`), `clean`, `sync`, `diff`, `profile`, `migrate`, `wizard` | Inject and manage overlay and vendored harnesses, generate stack profiles, unbind symlinks cleanly. |
+| **Doctrine Registry** | `list-rules`, `list-skills`, `list-presets` | Inspect canonical rules, on-demand agent runbooks, and project presets. |
+| **Git & Verification** | `install-hooks`, `leakscan`, `precommit`, `prepush`, `test`, `audit`, `proof`, `receipt` | Armed pre-commit/pre-push hooks, staged index object scanner (mode 120000), 21-point dual audit. |
+| **PromptOps** | `lock`, `verify` | Manage content-addressable `homenet.lock`, compute manifest digests, sign with an SSH key or the root-owned HMAC authority. |
+| **Fleet & Operations** | `fleet`, `dashboard` (or `ui`, `hud`), `evolve` | Multi-repository catalog monitoring, live loopback HUD, evolver loop: findings → tickets → gated agent work → checked PR you approve; recurring failures → proposed rules. |
+| **Evolver Tooling & Telemetry** | `slice`, `step-check`, `card` (or `disclose`), `telemetry` | AST context slices (<=60 lines), step-level TDD/anti-oscillation check, Harness Card disclosure, controller reliability telemetry. |
+| **Integrations** | `ci`, `slack`, `runtime` | Scaffold CI workflows (GitHub, Bitbucket, e2e), dispatch Slack receipts, pin the runtime the hooks run. |
+| **Enforced Controls** | `session-guard`, `refusals`, `status`, `ruling`, `provisionals`, `digest` | Tool guard on agent tool calls with signed rules, hash-chained refusal ledger, fleet view, rulings kept as tickets, temporary choices with triggers, the SysOp digest. |
+| **Forge & Tracker** | `pr`, `ticket`, `features` | Pull requests on Gitea, GitHub or Bitbucket; tickets in Jira, Redmine or Azure DevOps; backlog status derived from merge + Done evidence. |
+
+---
+
+## 🧪 Verification & Audit
+
+```bash
+# Execute full hermetic test suite (1,000+ tests in standard library unittest; some are skipped unless opted in)
+python3 -m unittest discover tests
+
+# Mint cryptographic test verification receipt
+homenet test .
+
+# Audit target repository against 21 doctrine invariants
+homenet audit . --require-tests
+```</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 8 -->
+    <section id="section-8" class="spec-section">
+      <div class="master-prompt-hero">
+        <div class="prompt-badge" style="font-size: 0.85rem; color: var(--emerald);">Master Turnkey Recreation Prompt</div>
+        <h2 style="font-size: 2.2rem; margin-bottom: 0.75rem; color: var(--text-main);">Single-Prompt Autonomous Recreation</h2>
+        <p style="font-size: 1.05rem; color: var(--text-muted); max-width: 800px; margin-bottom: 1.75rem;">
+          A self-contained specification of the build above, written for a capable coding agent. Nobody has yet rebuilt Homenet from it end to end, so treat it as a spec to work from, not a guarantee: review and test what the agent produces.
+        </p>
+
+        <div style="display: flex; gap: 1rem; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap;">
+          <button class="btn btn-primary" style="padding: 0.8rem 1.8rem; font-size: 1.05rem;" data-copy-target="master-prompt-code" data-label="Master Turnkey Prompt copied to clipboard!">
+            Copy Master Turnkey Prompt
+          </button>
+          <span style="font-size: 0.85rem; color: var(--text-dim); font-family: var(--font-mono);">Self-contained spec · untested as a one-shot rebuild</span>
+        </div>
+
+        <div class="code-block" style="max-height: 480px; overflow-y: auto;">
+          <pre id="master-prompt-code" class="code-pre">You are an expert Systems Architect and Principal Python Engineer. Your task is to build HOMENET, an agent context harness for a human SysOp, PromptOps lockfile engine, and autonomous operating doctrine injection system in pure standard library Python 3 (3.9+) with ZERO external third-party dependencies.
+
+Follow all architectural constraints, schemas, and specifications detailed below:
+
+### 1. REPOSITORY LAYOUT
+Create a standard Python package directory structure:
+```
+homenet/
+├── homenet/
+│   ├── __init__.py
+│   ├── cli.py             # 39-subcommand argparse router
+│   ├── harness.py         # Multi-tool overlay & vendored injector
+│   ├── clean.py           # Clean overlay teardown engine
+│   ├── audit.py           # 21-point dual-score doctrine auditor
+│   ├── effects.py         # Working score: tries each part
+│   ├── lock.py            # PromptOps lockfile, SSH and HMAC signature checks
+│   ├── receipt.py         # Cryptographic test receipt recorder (24h TTL)
+│   ├── leakscan.py        # Staged git index scanner (mode 120000 symlinks)
+│   ├── fleet.py           # Multi-repo catalog (~/.homenet/fleet.json)
+│   ├── dashboard.py       # Loopback live Command HUD daemon (ApiAuth pinned)
+│   ├── repos.py           # Read-only repository list for the Command HUD
+│   ├── jobs.py            # Read-only list of scheduled jobs for the Command HUD
+│   ├── needs.py           # Read-only list of what waits for the SysOp, for the Command HUD
+│   ├── config.py          # ~/.homenet/config.json loader & schema validator
+│   ├── gitpaths.py        # Git toplevel, worktree & exclude path resolver
+│   ├── overlay.py         # Repo ID calculation & overlay directory manager
+│   ├── registry.py        # Canonical rule and preset registry
+│   ├── migrate.py         # Vendored-to-overlay migration
+│   ├── card.py            # Harness Card disclosure (homenet card)
+│   ├── forge.py           # Pull requests on Gitea, GitHub or Bitbucket (homenet pr)
+│   ├── approvals.py       # Ties the SysOp's approve to the commit that was shown
+│   ├── tracker.py         # Tickets in Jira, Redmine or Azure DevOps (homenet ticket)
+│   ├── features.py        # Evidence-derived backlog status (homenet features)
+│   ├── runtime.py         # Stable runtime copy the git and agent hooks run
+│   ├── sessionguard.py    # Agent hooks: tool guard (Claude Code, Codex, Antigravity); session reports, approvals (Claude Code)
+│   ├── ticketrefs.py      # Ticket and pull request numbers in the lines a commit adds
+│   ├── toolguard.py       # Tool guard: refuses calls the signed guard rules forbid, names the door
+│   ├── repobrief.py       # Gives an agent another repository's instructions before it changes it
+│   ├── pushtests.py       # The test command a push runs, or the separate gate that runs the tests
+│   ├── fleetskills.py     # Shared and per-repository skills across the fleet (homenet fleet skills)
+│   ├── guardfleet.py      # Tool guard across the fleet: reports where it is missing, installs and signs it
+│   ├── antigravity.py     # The tool guard in Antigravity: its hook file, its calls, the answer it obeys
+│   ├── codexhooks.py      # Asks the Codex CLI whether it runs the tool guard in each repository
+│   ├── machinestate.py    # Machine states a guard rule can depend on: Mac in use, Docker down, low disk
+│   ├── shellread.py       # Shell reader: splits a command line into simple commands for the tool guard
+│   ├── ledger.py          # Hash-chained refusal ledger (homenet refusals)
+│   ├── fleetmode.py       # Fleet mode run, drain, freeze (homenet fleet, homenet status)
+│   ├── worktrees.py       # Ticket worktrees: created at start, removed after merge
+│   ├── testenv.py         # The Python and environment a repository's tests run with
+│   ├── rulings.py         # Decisions with evidence, kept as tracker tickets (homenet ruling)
+│   ├── provisionals.py    # Temporary choices and the triggers that end them
+│   ├── digest.py          # SysOp digest: open rulings, merges, refusals, receipt gaps
+│   ├── delivery.py        # Rule compliance per period (homenet audit --delivery)
+│   ├── skills.py          # Skill folders of each agent, and the open Agent Skills format
+│   ├── usage.py           # What each part did in a period (homenet audit --usage)
+│   ├── proof.py           # Runs the proof of each acceptance criterion (homenet proof)
+│   ├── pushread.py        # What a git push would update, for the tool guard
+│   ├── hookread.py        # Whether a command skips or removes the git hooks, for the tool guard
+│   ├── evidence.py        # Per-criterion test evidence for a pull request (homenet pr open)
+│   ├── prreview.py        # Second agent's review of a change, shown in the pull request (homenet pr review)
+│   ├── knowledge.py       # Rule reasons and sourced knowledge rows, checked by the audit
+│   ├── junit.py           # Runs unittest tests and writes a JUnit XML report
+│   ├── sshsig.py          # SSH signatures through ssh-keygen -Y sign and -Y verify
+│   ├── hmacsig.py         # HMAC signatures through the root-run authority
+│   ├── hmac_authority.py  # Helper that signs or checks with a key only root can read
+│   ├── agentenv.py        # Agent-environment detection for signing custody
+│   ├── ci_e2e.py          # e2e CI policy for Gitea/Forgejo, GitHub or Bitbucket
+│   ├── presets.py         # Built-in presets (fullstack, backend, cli, agentic, minimal, rust, go, bun)
+│   ├── evolver/           # Auto-Evolver dual-loop package
+│   │   ├── __init__.py
+│   │   ├── sensor.py      # OpportunitySensor
+│   │   ├── dag.py         # TaskDAG (graphlib.TopologicalSorter)
+│   │   ├── worktree.py    # WorktreeManager
+│   │   ├── ast_slicer.py  # ASTContextSlicer (<=60 lines)
+│   │   ├── convergence.py # TDD negative gate, monotonic error & anti-thrash
+│   │   ├── graph.py       # StateGraph FSM & gateway predicates
+│   │   ├── bipartite.py   # MakerSandbox & CheckerNode decoupling
+│   │   ├── dispatcher.py  # Automated PR dispatcher & policy enforcer
+│   │   ├── tickets.py     # Findings → tracker tickets, deduplicated
+│   │   ├── work.py        # Runs your maker agent on a ticket in a worktree
+│   │   ├── submit.py      # Independent check, then a real PR
+│   │   └── learn.py       # Recurring agent failures → proposed rules
+│   ├── eval/
+│   │   └── telemetry.py   # Controller telemetry RR(k), tau, delta_t
+│   └── templates/         # Bundled canonical templates (*.md, scripts)
+├── scripts/
+│   ├── jira.py            # Forwards old ./scripts/jira.py calls to homenet ticket
+│   └── slack.py           # Zero-dependency Slack Block Kit client
+├── tests/                 # Comprehensive unittest suite (100% pass floor)
+├── README.md              # Full documentation
+├── AGENTS.md              # Universal directory router (<120 lines)
+├── GEMINI.md              # Core engineering doctrine & security floors
+└── pyproject.toml         # Package metadata & homenet entrypoint
+```
+
+### 2. MULTI-TOOL OVERLAY & ROUTER SPECIFICATION
+- Workstation Directory: `~/.homenet/overlays/<repo-id>/` where `repo-id = name + "_" + sha256(canonical_path)[:8]`.
+- Router vs. Doctrine:
+  - `AGENTS.md` is strictly the Universal Directory Router (<120 lines), indexing modular rules in `.agents/rules/` and skills in `.agents/skills/`.
+  - `GEMINI.md` defines the Core Engineering Doctrine (Karpathy tenets, arXiv:2510.05381 context efficiency, PathTrust containment, ApiAuth loopback, SafeCell, and 100% test pass floor).
+- Multi-Tool Discovery:
+  - Codex CLI, and other agents that read `AGENTS.md`: Sniffs `AGENTS.md` -> finds untracked pointer `@<overlay>/AGENTS.md`.
+  - Claude Code CLI: Sniffs `CLAUDE.local.md` -> reads untracked pointer `@<overlay>/AGENTS.md` -> auto-registers tools in `.claude/skills/*`.
+  - Antigravity: finds `AGENTS.md`, a homenet block in `~/.gemini/GEMINI.md` plus per-file links under `.agents/rules/` and `.agents/skills/`.
+- Exclusion: All injected pointers, symlinks, and `.agents/` MUST be added to `.git/info/exclude`. Running `git status --porcelain` must be 100% empty (`""`).
+- Teardown: `homenet clean` surgically removes pointers and symlinks, and prunes `.git/info/exclude`.
+
+### 3. PROMPTOPS LOCKFILE ENGINE (`homenet.lock`)
+- Manifest Digest:
+  `manifest_content = "".join(f"{path}:{entry['sha256']}\n" for path, entry in sorted(manifest.items()))`
+  `manifest_digest = "sha256:" + hashlib.sha256(manifest_content.encode('utf-8')).hexdigest()`
+- Canonical Serialization:
+  `canonical_bytes = json.dumps({k: v for k, v in doc.items() if k != "signature"}, sort_keys=True, separators=(",", ":"), ensure_ascii=True).encode("utf-8")`
+- Lock signing, one of two:
+  - SSH: `"sshsig:" + base64(ssh-keygen -Y sign -n homenet-lock)`, checked against root-owned `/etc/homenet/lock_signers`.
+  - HMAC: `"hmac-sha256:" + hmac.new(root_key, b"homenet-lock\0" + canonical_bytes, hashlib.sha256).hexdigest()`, made and checked by the root-owned helper `/etc/homenet/hmac/authority` through `sudo`.
+  - Signing is refused inside an agent session.
+- Verification Outcomes (`homenet verify`):
+  - Exit 0: `MATCH`
+  - Exit 1: `DRIFT` (lists modified files), `MISSING_LOCK`, `CORRUPTED`, `SIGNATURE_MISMATCH`, `UNSIGNED`, or `KEY_MISSING` (with `--require-signature`).
+
+### 4. DETERMINISTIC DUAL-HOOK PIPELINE
+- `homenet install-hooks` writes `.git/hooks/pre-commit` and `.git/hooks/pre-push`.
+- Pre-Commit Gate:
+  1. Lock verification (`verify()`)
+  2. Git staged index inspection (`git ls-files --stage -z`, blocks mode `120000` symlink breakouts and secret prefixes `.env`, `id_rsa`, `.key`, `.pem`, `.secrets`)
+  3. 21-point doctrine compliance audit (blocks only on FAIL, score < 50%)
+  4. Verification test suite execution (100% pass floor)
+  - Exit 0 allows commit. Exit 1 blocks commit and prints `path:line: [REASON]` to stderr.
+- Pre-Push Gate: Requires fresh `test-receipt.json` matching active commit SHA with 24-hour TTL (86,400s).
+
+### 5. LIVE FLEET COMMAND HUD (`dashboard.py`)
+- Python standard library `http.server.ThreadingHTTPServer` bound strictly to `127.0.0.1`.
+- Rejects non-loopback `Host` headers and `null` origins with HTTP 403 Forbidden.
+- Generates `secrets.token_urlsafe(32)` launch token; verifies incoming requests via `hmac.compare_digest`.
+- Provides endpoints:
+  - `GET /`: Serves single-page neumorphic responsive dashboard HTML/CSS/JS.
+  - `GET /api/fleet`: fleet status JSON, polled by the frontend every 10 seconds.
+  - `POST /api/run/<project>`: executes whitelisted `audit`, `verify`, `precommit`, or `test` actions. Requires the launch token.
+  - Also: `GET /api/health`, `/api/presets`, `/api/diff/<p>`, `/api/tickets/issues`; `POST /api/audit/<p>`, `/api/verify/<p>`, `/api/sync/<p>`, `/api/sync-file/<p>`, `/api/leakscan/<p>`, `/api/audit-all`, `/api/fleet/enroll`, `/api/fleet/unenroll`, `/api/lock/reconcile/<p>`, `/api/hooks/install/<p>`, `/api/tickets/transition`, `/api/tickets/create`.
+
+### 6. AUTO-EVOLVER DUAL-LOOP CONTROL PLANE
+- Outer Loop: `OpportunitySensor` + `TaskDAG` (`graphlib.TopologicalSorter`) + `WorktreeManager` (`~/.homenet/worktrees/<branch>`).
+- Inner Loop: `ASTContextSlicer` (<=60 lines) + Negative Gate (`MUST FAIL FIRST`) + Surgical Patch (diff <= 200 lines) + Monotonic Convergence $F(t+1) < F(t)$ + Anti-Thrashing (SHA-256 diff hash).
+- StateGraph FSM: `IDLE` -> `GROUNDED` -> `BRANCHED` -> `PATCHED` -> `VERIFIED` -> `PR_SUBMITTED` (or clean `ROLLBACK` to `IDLE`).
+- Privilege Decoupling: `MakerSandbox` strips 7 secret env vars from the agent env (lock key, signing token, Jira and tracker tokens, Slack webhook, GitHub token, Bitbucket password); `CheckerNode` independently requires test exit code == 0, no audit gaps beyond those already on the base branch, and 0 index leaks before a PR opens.
+- Dual-Approval Gate: Merging to `main` strictly requires Automated Agent Review + Human Operator Review.
+- Ticketing: `evolve --file-tickets` files one ticket per new finding in the configured tracker; `--work KEY`, `--submit KEY` and `--learn` complete the loop.
+
+### 7. VERIFICATION
+Deliver a complete `unittest` test suite ensuring all 39 CLI subcommands, security floors, lockfile hashes, and hook handlers pass with a 100% pass rate floor.</pre>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Search Modal -->
+  <div id="search-modal" class="modal-backdrop">
+    <div class="search-modal">
+      <div class="search-input-box">
+        <span style="font-size: 1.25rem;">🔍</span>
+        <input type="text" id="search-input" class="search-input" placeholder="Search commands, specs, formulas, and prompts...">
+        <button id="search-close-btn" class="btn" style="padding: 0.25rem 0.5rem; font-size: 0.75rem;">ESC</button>
+      </div>
+      <div id="search-results" class="search-results"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <footer>
+    <p>Homenet Architecture & System Recreation Blueprint · Standard Library Python 3 Engine</p>
+    <p style="margin-top: 0.35rem; font-size: 0.75rem; color: var(--text-dim);">Zero External Runtime Dependencies · Test-Gated Verification</p>
+    <p class="footer-bio" style="margin: 1.25rem auto 0; max-width: 46rem; font-size: 0.85rem; line-height: 1.6; color: var(--text-muted);">
+      Jacob Adm is an AI Automation Engineer currently focusing on enterprise autonomous agent orchestration, deterministic runtime architectures, and high-assurance multi-agent systems. Follow for more deep dives on systems engineering with autonomous AI:
+      <a href="https://www.linkedin.com/in/jacobadm" target="_blank" rel="noopener noreferrer" style="color: var(--cyan);">linkedin.com/in/jacobadm</a>
+    </p>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

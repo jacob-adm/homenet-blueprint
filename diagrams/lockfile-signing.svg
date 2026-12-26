@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 580" width="1180" height="580" role="img" aria-labelledby="t d">
+  <title id="t">homenet.lock: generation, the two signers, and verification</title>
+  <desc id="d">homenet lock discovers the doctrine files, computes a manifest digest and canonical bytes, and the SysOp signs them with one of two signers held outside the working account: an SSH key on a FIDO2 device such as a YubiKey, or an HMAC key readable only by root and reached through sudo. homenet verify checks the lock, the signature against the root-owned anchor for its scheme, and the files on disk.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #0f172a; }
+      .h { font-size: 13px; font-weight: 700; fill: #0f172a; }
+      .lane { font-size: 12px; font-weight: 700; fill: #1e3a8a; letter-spacing: 0.05em; }
+      .s { font-size: 11px; fill: #475569; }
+      .m { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11px; }
+      .code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10px; fill: #1e293b; }
+      .yes { font-size: 11px; font-weight: 700; fill: #166534; }
+      .no { font-size: 11px; font-weight: 700; fill: #9a3412; }
+    </style>
+  </defs>
+  <rect width="1180" height="580" fill="#ffffff"/>
+
+  <!-- Lane 1: generation and signing -->
+  <text x="24" y="28" class="lane">1. LOCK GENERATION (homenet lock) · THE SIGNER IS OUTSIDE THE WORKING ACCOUNT</text>
+
+  <rect x="24" y="44" width="200" height="186" rx="8" fill="#eef4ff" stroke="#3b6fd8"/>
+  <text x="124" y="68" class="h" text-anchor="middle">1. Discover files</text>
+  <text x="124" y="90" class="s" text-anchor="middle">GEMINI.md · AGENTS.md</text>
+  <text x="124" y="106" class="s" text-anchor="middle">rules, skills, init.sh</text>
+  <text x="124" y="122" class="s" text-anchor="middle">declared guard paths</text>
+  <rect x="36" y="138" width="176" height="28" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="124" y="156" class="code" text-anchor="middle">sha256 per file</text>
+  <text x="124" y="190" class="s" text-anchor="middle">Runs as the working account;</text>
+  <text x="124" y="206" class="s" text-anchor="middle">an agent may do this step.</text>
+  <line x1="224" y1="137" x2="250" y2="137" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="252" y="44" width="220" height="186" rx="8" fill="#eef4ff" stroke="#3b6fd8"/>
+  <text x="362" y="68" class="h" text-anchor="middle">2. Digest and bytes</text>
+  <text x="362" y="90" class="s" text-anchor="middle">Manifest digest over sorted</text>
+  <text x="362" y="106" class="m" text-anchor="middle">"path:sha256\n"</text>
+  <text x="362" y="130" class="s" text-anchor="middle">Canonical bytes: the lock</text>
+  <text x="362" y="146" class="s" text-anchor="middle">without its signature,</text>
+  <text x="362" y="162" class="s" text-anchor="middle">keys sorted, no whitespace</text>
+  <text x="362" y="190" class="s" text-anchor="middle">Written unsigned unless</text>
+  <text x="362" y="206" class="s" text-anchor="middle">the SysOp signs.</text>
+  <line x1="472" y1="100" x2="508" y2="92" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="472" y1="174" x2="508" y2="184" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="510" y="44" width="380" height="88" rx="8" fill="#effaf3" stroke="#2f9e5b"/>
+  <text x="526" y="66" class="h">3a. SSH signature · homenet lock --ssh-key</text>
+  <text x="526" y="86" class="s">FIDO2 device such as a YubiKey (a touch), or a passphrase.</text>
+  <text x="526" y="104" class="m">ssh-keygen -Y sign -n homenet-lock</text>
+  <text x="526" y="122" class="s">Homenet never reads the private key.</text>
+
+  <rect x="510" y="142" width="380" height="88" rx="8" fill="#fef9c3" stroke="#ca8a04"/>
+  <text x="526" y="164" class="h">3b. HMAC authority · homenet lock --hmac</text>
+  <text x="526" y="184" class="s">Key /etc/homenet/hmac/lock.key, readable only by root.</text>
+  <text x="526" y="202" class="m">sudo -k /etc/homenet/hmac/authority sign</text>
+  <text x="526" y="220" class="s">sudo asks for the password every time.</text>
+
+  <line x1="890" y1="88" x2="926" y2="118" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="890" y1="186" x2="926" y2="156" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="928" y="44" width="228" height="186" rx="8" fill="#f8fafc" stroke="#64748b"/>
+  <text x="1042" y="68" class="h" text-anchor="middle">4. homenet.lock</text>
+  <text x="944" y="92" class="code">"manifest_digest": "sha256:..."</text>
+  <text x="944" y="110" class="code">"manifest": { path: sha256 }</text>
+  <text x="944" y="134" class="code">"signature": "sshsig:..."</text>
+  <text x="944" y="152" class="s">or</text>
+  <text x="944" y="170" class="code">"signature": "hmac-sha256:..."</text>
+  <text x="944" y="198" class="s">An agent session is refused</text>
+  <text x="944" y="214" class="s">when it tries either signer.</text>
+
+  <!-- Lane 2: verification -->
+  <text x="24" y="270" class="lane">2. VERIFICATION (homenet verify) · A SCHEME COUNTS ONLY WHILE ITS ROOT-OWNED ANCHOR EXISTS</text>
+
+  <rect x="24" y="286" width="210" height="110" rx="8" fill="#eef4ff" stroke="#3b6fd8"/>
+  <text x="129" y="310" class="h" text-anchor="middle">Lock readable?</text>
+  <text x="129" y="332" class="s" text-anchor="middle">homenet.lock exists and is</text>
+  <text x="129" y="348" class="s" text-anchor="middle">a JSON object with a manifest</text>
+  <text x="129" y="380" class="no" text-anchor="middle">no: MISSING_LOCK · CORRUPTED</text>
+  <line x1="234" y1="341" x2="262" y2="341" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="264" y="286" width="250" height="110" rx="8" fill="#eef4ff" stroke="#3b6fd8"/>
+  <text x="389" y="310" class="h" text-anchor="middle">Anchor installed?</text>
+  <text x="389" y="332" class="m" text-anchor="middle">/etc/homenet/lock_signers</text>
+  <text x="389" y="348" class="m" text-anchor="middle">/etc/homenet/hmac/authority</text>
+  <text x="389" y="368" class="s" text-anchor="middle">neither: content only,</text>
+  <text x="389" y="384" class="s" text-anchor="middle">signature not checked</text>
+  <line x1="514" y1="341" x2="542" y2="341" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="544" y="286" width="300" height="110" rx="8" fill="#eef4ff" stroke="#3b6fd8"/>
+  <text x="694" y="310" class="h" text-anchor="middle">Signature valid?</text>
+  <text x="694" y="332" class="s" text-anchor="middle">SSH: ssh-keygen -Y verify, public key only</text>
+  <text x="694" y="348" class="s" text-anchor="middle">HMAC: sudo -n authority verify, valid or not</text>
+  <text x="694" y="368" class="no" text-anchor="middle">none: UNSIGNED</text>
+  <text x="694" y="384" class="no" text-anchor="middle">wrong: SIGNATURE_MISMATCH</text>
+  <line x1="844" y1="341" x2="872" y2="341" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="874" y="286" width="282" height="110" rx="8" fill="#eef4ff" stroke="#3b6fd8"/>
+  <text x="1015" y="310" class="h" text-anchor="middle">Files match the manifest?</text>
+  <text x="1015" y="332" class="s" text-anchor="middle">Every tracked file is hashed again;</text>
+  <text x="1015" y="348" class="s" text-anchor="middle">new guard files count as drift</text>
+  <text x="1015" y="368" class="no" text-anchor="middle">no: DRIFT, files listed</text>
+  <text x="1015" y="384" class="yes" text-anchor="middle">yes: MATCH, exit 0</text>
+
+  <!-- Trust boundary -->
+  <rect x="24" y="420" width="1132" height="136" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="44" y="444" class="h">What a process running as the working account can and cannot do</text>
+  <text x="44" y="468" class="s">• Can: generate a lock, read the public key, and ask either check whether a signature is valid.</text>
+  <text x="44" y="488" class="s">• Cannot, SSH: sign without the device and a touch, or replace the root-owned signers file.</text>
+  <text x="44" y="508" class="s">• Cannot, HMAC: read the key, run the helper without sudo, or sign without the sudo password.</text>
+  <text x="44" y="528" class="s">• A regenerated manifest carrying an old signature is SIGNATURE_MISMATCH. An untrusted lock outranks content drift.</text>
+  <text x="44" y="546" class="s">• With --require-signature and no anchor installed the result is KEY_MISSING.</text>
+</svg>
